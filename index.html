@@ -695,6 +695,122 @@ footer .fm{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .avb-hyp{margin:0;padding-inline-start:1.2em;display:grid;gap:4px}.avb-hyp li{margin:0;max-width:none;font-size:15.5px}.avb-hyp li.min{font-weight:800}
 .avb-res{margin:0;font-size:19px;font-weight:700}
 </style>
+<style>
+/* ================= motion layer: tab transitions, sliding pills, springs, effects ================= */
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--vc:#0e4a3a;--vc2:#c8a24a}
+/* page-to-page: circular reveal from the click point, old page sinks and blurs */
+::view-transition-old(root){animation:vt-out .55s cubic-bezier(.7,0,.84,0) both}
+::view-transition-new(root){animation:vt-in .95s cubic-bezier(.16,1,.3,1) both}
+::view-transition-group(top){animation-duration:0s}
+.top{view-transition-name:top}
+@keyframes vt-out{to{opacity:.2;transform:scale(.93);filter:blur(8px)}}
+@keyframes vt-in{from{clip-path:circle(0% at var(--vx,50%) var(--vy,0%))}to{clip-path:circle(150% at var(--vx,50%) var(--vy,0%))}}
+/* sliding pill behind the active tab of every tab group */
+.has-ind{position:relative;isolation:isolate}
+.ind{position:absolute;z-index:-1;left:0;top:0;border-radius:99px;pointer-events:none;opacity:0;
+ transition:transform .6s var(--spring),width .6s var(--spring),height .45s var(--ease),opacity .3s,background-color .5s;box-shadow:0 8px 20px -10px currentColor}
+.tabs>.ind{background:var(--ink);color:var(--ink)}
+.ltabs>.ind{background:var(--vc);color:var(--vc)}
+.chips-nav>.ind{background:var(--vc);color:var(--vc);border-radius:99px}
+.rail>.ind{background:var(--c);color:var(--c);border-radius:12px}
+.avb-pre>.ind{background:var(--c);color:var(--c)}
+.ap-seg>.ind{background:#fff;color:#0003}
+.has-ind>a,.has-ind>button,.has-ind>span:not(.ind){position:relative;z-index:1;background:transparent!important;box-shadow:none!important;transition:color .4s}
+.tabs.has-ind>a[aria-current]{color:var(--bg)}
+.ltabs.has-ind>a.on,.chips-nav.has-ind>a.on,.rail.has-ind>button[aria-pressed=true],.avb-pre.has-ind>[aria-pressed=true]{color:#fff}
+[data-layout=mobile] .chips-nav.has-ind>a.on{border-color:transparent}
+.rail.has-ind>button{background:transparent!important}.rail{background:var(--card);border-radius:14px;padding:4px}
+.ltabs a b,.segs i::after{transition:color .4s}
+.ltabs.has-ind>a.on b{color:var(--vc2)}
+.segs i::after{background:var(--vc)}.hud-meta b,.hud-score b{color:var(--vc)}
+/* landing flash on a section reached from a tab */
+.flash{animation:flash 1.3s var(--ease)}
+@keyframes flash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 60%,transparent)}30%{box-shadow:0 0 0 14px color-mix(in srgb,var(--c) 18%,transparent)}100%{box-shadow:0 0 0 30px transparent}}
+.sh.flash h3{animation:flashtxt 1.2s var(--ease)}@keyframes flashtxt{30%{color:var(--c);transform:translateX(8px)}}
+/* press + ripple on every button-like thing */
+:is(.pill,.rev,.rail button,.cq-b button,.tabs a,.ltabs a,.reset,.self button,.door .go,.sim-play,.avb-pre button,.zoom,.rc-in,.hs-list a,.chips-nav a){position:relative;overflow:hidden;transition:transform .2s var(--spring)}
+:is(.pill,.rev,.rail button,.cq-b button,.tabs a,.ltabs a,.reset,.self button,.sim-play,.avb-pre button,.chips-nav a):active{transform:scale(.94)}
+.rip{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.25;transform:scale(0);animation:rip .65s var(--ease) forwards}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+/* flips with spring overshoot, lift and a light sweep */
+.rc-in,.fc-in{transition:transform .9s var(--spring)}
+.rc-in[aria-pressed=true],.fc.flipped .fc-in{filter:drop-shadow(0 22px 26px color-mix(in srgb,var(--c) 35%,transparent))}
+.rb,.back{position:relative;overflow:hidden}
+.rb::after,.back::after{content:"";position:absolute;inset:-40%;background:linear-gradient(110deg,transparent 40%,#ffffff40 50%,transparent 60%);transform:translateX(-80%);pointer-events:none}
+.rc-in[aria-pressed=true] .rb::after,.fc.flipped .back::after{animation:sheen 1.2s .35s var(--ease)}
+@keyframes sheen{to{transform:translateX(80%)}}
+/* corrigé steps land with a spring and a glow */
+.cs li{animation:stepin2 .7s var(--spring) both}
+@keyframes stepin2{0%{opacity:0;transform:translateY(16px) scale(.97);box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 40%,transparent)}60%{box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 12%,transparent)}100%{opacity:1;transform:none;box-shadow:0 0 0 0 transparent}}
+.cq{transition:border-color .5s,box-shadow .5s}.cq.done{border-color:color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 18px 40px -28px var(--c)}
+.cq.done header h4::after{content:" ✓";color:var(--c);animation:pop .6s var(--spring)}
+@keyframes pop{from{opacity:0;transform:scale(.3)}}
+/* rolling numbers: spring overshoot + flash when they land */
+.js .odo .d i{transition:transform 1s cubic-bezier(.2,1.35,.35,1) calc(var(--k)*90ms)}
+.stats.in .stat .big{animation:numflash 1.6s .9s var(--ease) both}
+@keyframes numflash{0%{text-shadow:none}35%{text-shadow:0 0 26px color-mix(in srgb,var(--n) 55%,transparent)}100%{text-shadow:none}}
+/* things that open: legend panel, lightbox, sections */
+.dock:not([hidden]){animation:dockin .55s var(--spring);transform-origin:100% 100%}
+[dir=rtl] .dock:not([hidden]){transform-origin:0 100%}
+@keyframes dockin{from{opacity:0;transform:scale(.6) translateY(20px);filter:blur(6px)}}
+.lb::backdrop{backdrop-filter:blur(10px)}
+.js .rv:not(.in){filter:blur(6px)}.js .rv{transition:opacity var(--t) var(--ease),transform var(--t) var(--ease),filter var(--t) var(--ease)}
+.pane{transition:opacity .5s,transform .7s var(--spring),filter .5s}.pane:not(.on){filter:blur(4px)}
+/* ================= simulator v2 ================= */
+.sim{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px 3vw;padding:24px;background:linear-gradient(160deg,var(--card),color-mix(in srgb,var(--c) 6%,var(--card)));overflow:hidden;position:relative}
+.sim-stage{grid-column:1;display:grid;gap:10px;min-width:0}
+.sim-svg,.sim-chart{width:100%;height:auto;display:block;overflow:visible}
+.sim-svg .gridl{stroke:var(--line);stroke-width:1;stroke-dasharray:2 5}.sim-svg .gridt{font:600 10px ui-monospace,Consolas,monospace;fill:var(--mut)}
+.sim-svg .area{fill:url(#simArea)}
+.sim-svg .trk2{fill:none;stroke:url(#simTrk);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:url(#simGlow)}
+.sim-svg .air2{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-dasharray:5 7;opacity:.45;animation:dashmove 1.4s linear infinite}
+@keyframes dashmove{to{stroke-dashoffset:-24}}
+.sim-svg .fr1{fill:none;stroke:var(--w);stroke-width:14;opacity:.14;stroke-linecap:round}
+.sim-svg .fr2{fill:none;stroke:var(--w);stroke-width:3;stroke-dasharray:3 9;opacity:.7;animation:dashmove .7s linear infinite}
+.sim-svg .frl{font:700 10px ui-monospace,Consolas,monospace;fill:var(--w)}
+.sim-svg .ref{stroke:var(--ink);stroke-width:1;opacity:.35;stroke-dasharray:6 4}.sim-svg .reft{font:600 10px ui-monospace,Consolas,monospace;fill:var(--mut)}
+.sim-svg .mkp rect{fill:var(--bg);stroke:var(--line)}.sim-svg .mkp text{font:800 11px "Schibsted Grotesk",sans-serif;fill:var(--ink);text-anchor:middle}
+.sim-svg .mkp circle{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.sim-svg .mkp.hit rect{fill:var(--c);stroke:var(--c)}.sim-svg .mkp.hit text{fill:#fff}.sim-svg .mkp{transition:transform .4s var(--spring)}
+.sim-svg .trail circle{fill:var(--c)}
+.sim-svg .shd{fill:#000;opacity:.18;filter:blur(2px)}
+.sim-svg .vec line{stroke:var(--n);stroke-width:2.6;stroke-linecap:round}.sim-svg .vec path{fill:var(--n)}.sim-svg .vec text{font:800 11px "Schibsted Grotesk",sans-serif;fill:var(--n)}
+.sim-svg .stripe{stroke:#ffffffb0;stroke-width:2.2;stroke-linecap:round}
+.sim-svg .spark{fill:var(--w)}.sim-svg .dust{fill:var(--mut)}.sim-svg .ring{fill:none;stroke:var(--c);stroke-width:2}
+.sim-chart .ax{stroke:var(--line);stroke-width:1}.sim-chart .axt{font:600 10px ui-monospace,Consolas,monospace;fill:var(--mut)}
+.sim-chart .ghost{fill:none;stroke-width:1.4;opacity:.14;stroke-dasharray:3 4}.sim-chart .live{fill:none;stroke-width:2.6;stroke-linejoin:round}
+.sim-chart .c-ec{stroke:var(--c)}.sim-chart .c-ep{stroke:color-mix(in srgb,var(--c) 45%,#9aa)}.sim-chart .c-em{stroke:var(--ink)}
+.sim-chart .cur{stroke:var(--ink);stroke-width:1;opacity:.4}.sim-chart .dot{stroke:var(--bg);stroke-width:2.5}
+.sim-chart .d-ec{fill:var(--c)}.sim-chart .d-ep{fill:color-mix(in srgb,var(--c) 45%,#9aa)}.sim-chart .d-em{fill:var(--ink)}
+.sim-chart .lg text{font:700 11px "Schibsted Grotesk",sans-serif;fill:var(--ink)}
+.sim-ctl{grid-column:1;display:flex;gap:14px;align-items:center;margin:0}
+.sim-play{flex:none;width:58px;height:58px;border-radius:50%;border:0;padding:0;background:var(--c);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 26px -10px var(--c),inset 0 1px 0 #ffffff40}
+.sim-play svg{width:58px;height:58px}.sim-play .pr-bg{fill:none;stroke:#ffffff30;stroke-width:3}
+.sim-play .pr{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:var(--pr,1);transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset .1s}
+.sim-play .ic{fill:#fff;transition:d .35s var(--spring),opacity .2s}
+.sim-play.on{animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 12px 30px -6px var(--c),0 0 0 8px color-mix(in srgb,var(--c) 18%,transparent)}}
+.sim-rng{flex:1;-webkit-appearance:none;appearance:none;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--c) var(--f,0%),var(--line) var(--f,0%));outline-offset:6px}
+.sim-rng::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--bg);border:3px solid var(--c);box-shadow:0 4px 12px -4px var(--c);cursor:grab;transition:transform .2s var(--spring)}
+.sim-rng:active::-webkit-slider-thumb{transform:scale(1.25);cursor:grabbing}
+.sim-rng::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--c)}
+.sim-pt{min-width:2.2em;text-align:center;font:900 22px "Schibsted Grotesk",sans-serif;color:var(--c)}
+.sim-side{grid-column:2;grid-row:1/3;align-self:start;display:grid;gap:16px}
+.sim-big{display:grid;gap:2px}.sim-big b{font:900 clamp(48px,5vw,84px)/.9 "Schibsted Grotesk",sans-serif;letter-spacing:-.04em;color:var(--n)}
+.sim-big small{color:var(--mut);font-weight:600}
+.sim-zone{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);transition:background .4s,border-color .4s,color .4s}
+.sim-zone i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 20%,transparent)}
+.sim-zone.f{border-color:color-mix(in srgb,var(--w) 40%,transparent);color:var(--w)}.sim-zone.f i{background:var(--w);box-shadow:0 0 0 4px color-mix(in srgb,var(--w) 20%,transparent);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.35}}
+.sbar{grid-template-columns:3.4em minmax(0,1fr) 7.5em}
+.strk{height:22px;border-radius:8px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}
+.strk i{border-radius:8px;transition:left .14s linear,width .14s linear;box-shadow:inset 0 1px 0 #ffffff55}
+.sbar.ec i{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c))}
+.sbar.ep i{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 25%,#fff),color-mix(in srgb,var(--c) 55%,#fff))}
+.sbar.em i{background:linear-gradient(90deg,#5a6862,var(--ink))}
+[data-layout=mobile] .sim{grid-template-columns:1fr;padding:14px}[data-layout=mobile] .sim-side{grid-column:1;grid-row:auto}
+@media (max-width:1100px){.sim{grid-template-columns:1fr}.sim-side{grid-column:1;grid-row:auto}}
+@media (prefers-reduced-motion:reduce){.ind{transition:none}}
+</style>
 <main>
 <div class="view home" id="home"><canvas class="h-dots" aria-hidden="true"></canvas><div class="h-arts" aria-hidden="true"><svg class="hart" data-s="svt" viewBox="-100 -100 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2">
 <g class="cellA"><ellipse rx="52" ry="48"/><g class="chr"><path d="M-14 -12l6 12-6 12M-4 -14v28M8 -12l-6 12 6 12"/></g></g>
@@ -869,10 +985,16 @@ const tabs=[...document.querySelectorAll('.tabs a')];
 const bar=document.querySelector('.progress');
 let spy,cur;
 function route(){
+  const h0=location.hash.slice(1)||'home',t0=document.getElementById(h0),v0=t0?(t0.classList.contains('view')?t0:t0.closest('.view')):document.getElementById('home');
+  if(cur&&v0===cur&&t0&&t0!==cur){t0.scrollIntoView({behavior:reduce.matches?'auto':'smooth'});const f=t0.querySelector('.sh,.lh')||t0;f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash');return}
+  if(cur&&v0!==cur&&document.startViewTransition&&!reduce.matches){document.startViewTransition(()=>doRoute());return}
+  doRoute()}
+function doRoute(){
   const h=location.hash.slice(1)||'home';
   const target=document.getElementById(h);
   const view=target?(target.classList.contains('view')?target:target.closest('.view')):document.getElementById('home');
   views.forEach(v=>v.hidden=v!==view);cur=view;
+  {const cs=getComputedStyle(view);root.style.setProperty('--vc',cs.getPropertyValue('--c').trim()||'#0e4a3a');root.style.setProperty('--vc2',cs.getPropertyValue('--c2').trim()||'#c8a24a')}
   tabs.forEach(t=>t.toggleAttribute('aria-current',t.getAttribute('href')==='#'+view.id));
   root.lang=view.lang||'fr';
   bar.classList.toggle('rtl',view.dir==='rtl');bar.hidden=view.id==='home';
@@ -1091,26 +1213,88 @@ function fmt(v){if(!isFinite(v))return'—';if(v===0)return'0';const e=Math.floo
   if(e>=-2&&e<=3)return(+v.toPrecision(3)).toString().replace('.',',');
   return(v/10**e).toFixed(2).replace('.',',')+' × 10'+String(e).replace(/./g,c=>SUP[c])}
 
-/* ---------- energy simulator (ski jump, values from the corrigé) ---------- */
+/* ---------- energy simulator v2: physics playback, rolling ball, trail, speed vector, live energy graph ---------- */
 document.querySelectorAll('.sim').forEach(sim=>{
-  const D=JSON.parse(sim.dataset.pts),P=D.pts,n=P.length,xs=P.map(p=>p[0]),zs=P.map(p=>p[1]);
-  const X0=Math.min(...xs),X1=Math.max(...xs),Z0=Math.min(...zs),Z1=Math.max(...zs),sx=x=>20+(x-X0)/(X1-X0)*560,sz=z=>16+(Z1-z)/(Z1-Z0)*250;
-  const path=(a,b)=>P.slice(a,b+1).map((p,i)=>(i?'L':'M')+sx(p[0]).toFixed(1)+' '+sz(p[1]).toFixed(1)).join('');
-  const mk=D.marks.map(([l,i])=>`<text class="mk" x="${sx(P[i][0])+6}" y="${sz(P[i][1])-8}">${l}</text>`).join('');
-  sim.innerHTML=`<svg class="sim-svg" viewBox="0 0 600 290" role="img" aria-label="Piste du saut à ski"><path class="gnd" d="M0 ${sz(0)}H600"/><path class="fr" d="${path(0,20)}"/><path class="trk" d="${path(0,30)}"/><path class="air" d="${path(30,n-1)}"/>${mk}<circle class="sk" r="9"/></svg>
-  <p class="sim-ctl"><input type="range" min="0" max="${n-1}" value="0" aria-label="Position du skieur"><button type="button" class="pill play">▶ Lecture</button></p>
-  <div class="sim-side"><p class="sim-zone"></p>${[['ec','Ec'],['ep','Epp'],['em','Em']].map(([c,l])=>`<div class="sbar ${c}"><b>${l}</b><span class="strk"><i></i></span><output></output></div>`).join('')}<p class="sim-read mono"></p></div>
-  <p class="sim-note">Schéma non à l'échelle · référence z = 0 en C · valeurs du corrigé (m = 70 kg, g = 9,81 N·kg⁻¹).</p>`;
-  const rng=sim.querySelector('input'),sk=sim.querySelector('.sk'),bars=[...sim.querySelectorAll('.sbar')],zone=sim.querySelector('.sim-zone'),read=sim.querySelector('.sim-read');
-  const EmA=P[0][2],pos=Math.max(...P.map(p=>Math.max(p[2]-D.m*D.g*p[1],D.m*D.g*p[1],p[2]))),neg=Math.max(1,...P.map(p=>-D.m*D.g*p[1])),k=Math.min(62/pos,38/neg);
+  const D=JSON.parse(sim.dataset.pts),P=D.pts,n=P.length,M=D.m,G=D.g,NS='http://www.w3.org/2000/svg';
+  const S=[0];for(let i=1;i<n;i++)S.push(S[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const Lt=S[n-1];
+  const xs=P.map(p=>p[0]),zs=P.map(p=>p[1]),X0=Math.min(...xs),X1=Math.max(...xs),Z0=Math.min(...zs),Z1=Math.max(...zs);
+  const W=640,H=300,sx=x=>44+(x-X0)/(X1-X0)*(W-70),sz=z=>26+(Z1-z)/(Z1-Z0)*(H-60);
+  const E=P.map(p=>{const ep=M*G*p[1],em=p[2];return{ep,em,ec:Math.max(0,em-ep)}});
+  const eMax=Math.max(...E.map(e=>Math.max(e.ec,e.em,e.ep))),eMin=Math.min(0,...E.map(e=>e.ep));
+  const CW=640,CH=230,cx=s=>44+s/Lt*(CW-70),cy=v=>14+(eMax-v)/(eMax-eMin)*(CH-40);
+  const pth=(a,b)=>P.slice(a,b+1).map((p,i)=>(i?'L':'M')+sx(p[0]).toFixed(1)+' '+sz(p[1]).toFixed(1)).join('');
+  const line=k=>E.map((e,i)=>(i?'L':'M')+cx(S[i]).toFixed(1)+' '+cy(e[k]).toFixed(1)).join('');
+  const uid='s'+Math.random().toString(36).slice(2,7);
+  const ticks=[];for(let z=Math.ceil(Z0/20)*20;z<=Z1;z+=20)ticks.push(z);
+  const iB=20,iC=30,marks=D.marks;
+  sim.innerHTML=`<div class="sim-stage"><svg class="sim-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Piste du saut à ski">
+   <defs><linearGradient id="simTrk" x1="0" x2="1"><stop offset="0" style="stop-color:var(--c)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--c) 50%,var(--c2))"/></linearGradient>
+   <linearGradient id="simArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c);stop-opacity:.22"/><stop offset="1" style="stop-color:var(--c);stop-opacity:0"/></linearGradient>
+   <radialGradient id="${uid}b" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".35" style="stop-color:color-mix(in srgb,var(--c) 45%,#fff)"/><stop offset="1" style="stop-color:var(--c)"/></radialGradient>
+   <filter id="simGlow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+   ${ticks.map(z=>`<line class="gridl" x1="40" x2="${W-10}" y1="${sz(z)}" y2="${sz(z)}"/><text class="gridt" x="4" y="${sz(z)+3}">${z} m</text>`).join('')}
+   <line class="ref" x1="40" x2="${W-10}" y1="${sz(0)}" y2="${sz(0)}"/><text class="reft" x="${W-12}" y="${sz(0)-6}" text-anchor="end">z = 0 (référence en C)</text>
+   <path class="area" d="${pth(0,iC)}L${sx(P[iC][0])} ${H}L${sx(P[0][0])} ${H}Z"/>
+   <path class="fr1" d="${pth(0,iB)}"/><path class="fr2" d="${pth(0,iB)}"/><text class="frl" x="${sx(P[10][0])+14}" y="${sz(P[10][1])-14}">frottements · f = 60 N</text>
+   <path class="trk2" d="${pth(0,iC)}"/><path class="air2" d="${pth(iC,n-1)}"/>
+   ${marks.map(([l,i])=>`<g class="mkp" data-i="${i}" transform="translate(${sx(P[i][0])} ${sz(P[i][1])})"><circle r="4"/><rect x="-11" y="-34" width="22" height="20" rx="6"/><text y="-19">${l}</text></g>`).join('')}
+   <g class="fx"></g><g class="trail">${Array.from({length:14},()=>'<circle r="0"/>').join('')}</g>
+   <ellipse class="shd" rx="12" ry="3"/>
+   <g class="vec"><line/><path d="M0 -5L10 0L0 5Z"/><text>v</text></g>
+   <g class="ball"><circle r="11" fill="url(#${uid}b)"/><g class="roll"><path class="stripe" d="M-7 -7L7 7M-7 7L7 -7"/></g></g></svg>
+   <svg class="sim-chart" viewBox="0 0 ${CW} ${CH}" role="img" aria-label="Énergies en fonction de la position">
+   <line class="ax" x1="40" x2="${CW-20}" y1="${cy(0)}" y2="${cy(0)}"/><text class="axt" x="4" y="${cy(0)+3}">0 J</text><text class="axt" x="4" y="${cy(eMax)+8}">${fmt(eMax)}</text>
+   <clipPath id="${uid}c"><rect x="0" y="0" height="${CH}" width="0"/></clipPath>
+   <g clip-path="url(#${uid}c)">${['ec','ep','em'].map(k=>`<path class="live c-${k}" d="${line(k)}"/>`).join('')}</g>
+   <line class="cur" y1="8" y2="${CH-24}"/>${['ec','ep','em'].map(k=>`<circle class="dot d-${k}" r="5"/>`).join('')}
+   <g class="lg" transform="translate(48 ${CH-6})">${[['ec','Ec'],['ep','Epp'],['em','Em']].map(([k,l],i)=>`<circle class="d-${k}" cx="${i*64}" cy="-4" r="5"/><text x="${i*64+10}">${l}</text>`).join('')}</g></svg></div>
+   <p class="sim-ctl"><button type="button" class="sim-play" aria-label="Lecture"><svg viewBox="0 0 58 58"><circle class="pr-bg" cx="29" cy="29" r="25"/><circle class="pr" cx="29" cy="29" r="25" pathLength="1"/><path class="ic" d="M24 19L40 29L24 39Z"/></svg></button>
+   <input class="sim-rng" type="range" min="0" max="1000" value="0" aria-label="Position du skieur"><output class="sim-pt">A</output></p>
+   <div class="sim-side"><p class="sim-zone"><i></i><span></span></p><p class="sim-big"><b>0</b><small>m·s⁻¹</small></p>
+   ${[['ec','Ec'],['ep','Epp'],['em','Em']].map(([c,l])=>`<div class="sbar ${c}"><b>${l}</b><span class="strk"><i></i></span><output></output></div>`).join('')}<p class="sim-read mono"></p></div>
+   <p class="sim-note">Schéma non à l'échelle · référence z = 0 en C · valeurs du corrigé (m = 70 kg, g = 9,81 N·kg⁻¹). Lecture : la bille va à la vitesse calculée.</p>`;
+  const $=q=>sim.querySelector(q),ball=$('.ball'),roll=$('.roll'),shd=$('.shd'),vec=$('.vec'),trail=[...sim.querySelectorAll('.trail circle')],fx=$('.fx');
+  const rng=$('.sim-rng'),pt=$('.sim-pt'),play=$('.sim-play'),ic=$('.ic'),zone=$('.sim-zone'),big=$('.sim-big'),bars=[...sim.querySelectorAll('.sbar')],read=$('.sim-read');
+  const clip=sim.querySelector(`#${uid}c rect`),cur=$('.sim-chart .cur'),dots=[...sim.querySelectorAll('.sim-chart .dot')],mks=[...sim.querySelectorAll('.mkp')];
+  const pos=Math.max(...E.map(e=>Math.max(e.ec,e.ep,e.em))),neg=Math.max(1,...E.map(e=>-e.ep)),kk=Math.min(62/pos,38/neg);
   const Z=['A → B : frottements, Em diminue (chaleur Q)','B → C : seul le poids travaille, Em constante','En l\'air : seul le poids travaille, Em constante'];
-  function show(i){const p=P[i],ep=D.m*D.g*p[1],em=p[2],ec=Math.max(0,em-ep),v=Math.sqrt(2*ec/D.m);
-    sk.setAttribute('cx',sx(p[0]));sk.setAttribute('cy',sz(p[1])-9);
-    [ec,ep,em].forEach((val,j)=>{const w=Math.abs(val)*k,b=bars[j].querySelector('i');b.style.left=(val>=0?38:38-w)+'%';b.style.width=w+'%';bars[j].querySelector('output').textContent=fmt(val)+' J'});
-    zone.textContent=Z[p[3]];zone.classList.toggle('f',p[3]===0);
-    read.innerHTML=`z = <b>${fmt(p[1])} m</b> · v = <b>${fmt(v)} m·s⁻¹</b><br>chaleur dissipée Q = <b>${fmt(EmA-em)} J</b>`}
-  rng.addEventListener('input',()=>show(+rng.value));show(0);
-  let tm=0;sim.querySelector('.play').addEventListener('click',()=>{clearInterval(tm);let i=+rng.value>=n-1?0:+rng.value;tm=setInterval(()=>{rng.value=i;show(i);if(++i>=n)clearInterval(tm)},reduce.matches?0:90)});
+  const lerp=(a,b,t)=>a+(b-a)*t;
+  function at(s){s=Math.max(0,Math.min(Lt,s));let i=1;while(i<n-1&&S[i]<s)i++;const t=(s-S[i-1])/((S[i]-S[i-1])||1),a=P[i-1],b=P[i];
+    const x=lerp(a[0],b[0],t),z=lerp(a[1],b[1],t),em=lerp(a[2],b[2],t),ep=M*G*z,ec=Math.max(0,em-ep);return{i:t>.5?i:i-1,x,z,em,ep,ec,v:Math.sqrt(2*ec/M),zone:a[3],ax:sx(b[0])-sx(a[0]),az:sz(b[1])-sz(a[1])}}
+  let s=0,ang=0,hist=[],parts=[],lastZone=0,landed=false,playing=false,last=0;
+  function spawn(kind,x,y,k=1){for(let j=0;j<k;j++){const c=document.createElementNS(NS,'circle');c.setAttribute('class',kind);fx.appendChild(c);
+    parts.push({el:c,kind,x,y,vx:kind==='spark'?-(1+Math.random()*2.5):(Math.random()-.5)*3,vy:kind==='ring'?0:-(Math.random()*2.2+.4),r:kind==='ring'?4:Math.random()*1.6+1,life:0,max:kind==='ring'?700:520+Math.random()*300})}}
+  function stepParts(dt){parts=parts.filter(p=>{p.life+=dt;const t=p.life/p.max;if(t>=1){p.el.remove();return false}
+    if(p.kind==='ring'){p.el.setAttribute('cx',p.x);p.el.setAttribute('cy',p.y);p.el.setAttribute('r',p.r+t*38);p.el.style.opacity=1-t}
+    else{p.vy+=.08;p.x+=p.vx;p.y+=p.vy;p.el.setAttribute('cx',p.x);p.el.setAttribute('cy',p.y);p.el.setAttribute('r',p.r*(1-t*.6));p.el.style.opacity=1-t}return true})}
+  function draw(dt=16){const q=at(s),L=Math.hypot(q.ax,q.az)||1,tx=q.ax/L,ty=q.az/L,nx=ty,ny=-tx,R=11;
+    const off=q.zone===2?0:R,bx=sx(q.x)+nx*off,by=sz(q.z)+ny*off,deg=Math.atan2(ty,tx)*180/Math.PI,sq=1+Math.min(.32,q.v/150);
+    ball.setAttribute('transform',`translate(${bx.toFixed(1)} ${by.toFixed(1)}) rotate(${deg.toFixed(1)}) scale(${sq.toFixed(3)} ${(1/sq).toFixed(3)})`);
+    roll.setAttribute('transform',`rotate(${ang.toFixed(1)})`);
+    shd.setAttribute('cx',sx(q.x));shd.setAttribute('cy',sz(q.z)+2);shd.style.opacity=q.zone===2?Math.max(.05,.18-(q.z-P[n-1][1])/600):.18;
+    const vl=Math.min(96,q.v*1.7);vec.setAttribute('transform',`translate(${bx.toFixed(1)} ${by.toFixed(1)}) rotate(${deg.toFixed(1)})`);vec.style.opacity=q.v>.5?1:0;
+    vec.querySelector('line').setAttribute('x1',13);vec.querySelector('line').setAttribute('x2',13+vl);vec.querySelector('path').setAttribute('transform',`translate(${13+vl} 0)`);
+    vec.querySelector('text').setAttribute('x',18+vl);vec.querySelector('text').setAttribute('y',-8);
+    hist.unshift([bx,by]);hist=hist.slice(0,trail.length*2);trail.forEach((c,k)=>{const h=hist[k*2];if(!h||!playing){c.setAttribute('r',0);return}c.setAttribute('cx',h[0]);c.setAttribute('cy',h[1]);c.setAttribute('r',(R*(1-k/trail.length)*.8).toFixed(1));c.style.opacity=(.35*(1-k/trail.length)).toFixed(2)});
+    [q.ec,q.ep,q.em].forEach((v,j)=>{const w=Math.abs(v)*kk,b=bars[j].querySelector('i');b.style.left=(v>=0?38:38-w)+'%';b.style.width=w+'%';bars[j].querySelector('output').textContent=fmt(v)+' J'});
+    const z0=zone.querySelector('span');if(z0.textContent!==Z[q.zone])z0.textContent=Z[q.zone];zone.classList.toggle('f',q.zone===0&&s<S[iB]);
+    big.querySelector('b').textContent=fmt(q.v);big.querySelector('small').textContent=`m·s⁻¹ · ${fmt(q.v*3.6)} km·h⁻¹`;
+    read.innerHTML=`z = <b>${fmt(q.z)} m</b> · chaleur dissipée Q = <b>${fmt(E[0].em-q.em)} J</b>`;
+    const X=cx(s);clip.setAttribute('width',X);cur.setAttribute('x1',X);cur.setAttribute('x2',X);[q.ec,q.ep,q.em].forEach((v,j)=>{dots[j].setAttribute('cx',X);dots[j].setAttribute('cy',cy(v))});
+    let lab='';mks.forEach(m=>{const i=+m.dataset.i,hit=Math.abs(S[i]-s)<Lt*.012;m.classList.toggle('hit',hit);if(S[i]<=s+1e-6)lab=m.querySelector('text').textContent});pt.textContent=lab;
+    rng.value=Math.round(s/Lt*1000);rng.style.setProperty('--f',(s/Lt*100).toFixed(1)+'%');play.style.setProperty('--pr',(1-s/Lt).toFixed(3));
+    if(playing){if(q.zone===0&&q.v>1&&Math.random()<.6)spawn('spark',sx(q.x),sz(q.z),1);
+      if(lastZone!==2&&q.zone===2)spawn('ring',bx,by,1);
+      if(!landed&&s>=Lt-1e-3){landed=true;spawn('ring',bx,by+R,1);setTimeout(()=>spawn('ring',bx,by+R,1),140);spawn('dust',bx,by+R,14)}}
+    lastZone=q.zone;stepParts(dt)}
+  function frame(t){if(!playing)return;const dt=Math.min(50,t-(last||t));last=t;const q=at(s),v=Math.max(3.2,q.v);const ds=v*dt/1000*1.25;s=Math.min(Lt,s+ds);ang+=ds*9;draw(dt);
+    if(s>=Lt){setPlay(false);setTimeout(()=>{if(!playing&&parts.length)requestAnimationFrame(function f(){stepParts(16);if(parts.length)requestAnimationFrame(f)})},0)}else requestAnimationFrame(frame)}
+  const IC={play:'M24 19L40 29L24 39Z',pause:'M21 19H27V39H21ZM31 19H37V39H31Z',again:'M29 17a12 12 0 1 0 11.3 8h-4.4a8 8 0 1 1-6.9-4v4l7-6-7-6z'};
+  function setPlay(on){playing=on;play.classList.toggle('on',on);ic.setAttribute('d',on?IC.pause:(s>=Lt?IC.again:IC.play));play.setAttribute('aria-label',on?'Pause':'Lecture')}
+  play.addEventListener('click',()=>{if(playing){setPlay(false);return}if(s>=Lt){s=0;landed=false;hist=[];ang=0}
+    if(reduce.matches){s=Lt;draw();setPlay(false);return}setPlay(true);last=0;requestAnimationFrame(frame)});
+  rng.addEventListener('input',()=>{setPlay(false);const ns=+rng.value/1000*Lt;ang+=(ns-s)*9;s=ns;landed=s>=Lt;hist=[];draw()});
+  draw();
 });
 
 /* ---------- tableau d'avancement builder ---------- */
@@ -1136,6 +1320,26 @@ document.querySelectorAll('.avb').forEach(box=>{
       <p class="avb-res">x_max = ${fmt(xm)} mol · réactif limitant : <mark class="n">${lim?lim.s:'—'}</mark></p>`}
   box.addEventListener('click',e=>{const b=e.target.closest('.avb-pre button');if(b){key=b.dataset.k;draw()}});draw();
 });
+
+/* ---------- motion layer: sliding pills under the active tab of every tab group ---------- */
+const IND=[['.tabs','a[aria-current]'],['.ltabs','a.on'],['.chips-nav','a.on'],['.rail','button[aria-pressed=true]'],['.avb-pre','[aria-pressed=true]'],['.ap-seg','.on']];
+function syncInd(gr,sel){if(!gr.offsetParent&&gr!==document.body)return;let ind=gr.querySelector(':scope>.ind');const keep=gr.closest('.avb')||gr;
+  if(!ind){ind=document.createElement('span');ind.className='ind';gr.prepend(ind);gr.classList.add('has-ind');
+    if(keep._ip){ind.style.transition='none';Object.assign(ind.style,keep._ip);void ind.offsetWidth;ind.style.transition=''}}
+  const a=gr.querySelector(':scope>'+sel);if(!a||!a.offsetWidth){ind.style.opacity=0;return}
+  const st={opacity:1,transform:`translate(${a.offsetLeft}px,${a.offsetTop}px)`,width:a.offsetWidth+'px',height:a.offsetHeight+'px'};
+  Object.assign(ind.style,st);keep._ip=st}
+let indQ=0;function syncAll(){indQ=0;IND.forEach(([g,s])=>document.querySelectorAll(g).forEach(gr=>syncInd(gr,s)))}
+const qInd=()=>{if(!indQ)indQ=requestAnimationFrame(syncAll)};
+new MutationObserver(ms=>{if(ms.some(m=>m.target.closest&&m.target.closest(IND.map(x=>x[0]).join(','))||m.type==='childList'&&m.target.closest&&m.target.closest('.avb,.ltabs')))qInd()})
+  .observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','aria-current','aria-pressed']});
+addEventListener('resize',qInd);document.fonts&&document.fonts.ready.then(qInd);
+/* ripple on press + remember where the click happened (for the page reveal) */
+document.addEventListener('pointerdown',e=>{root.style.setProperty('--vx',(e.clientX/innerWidth*100).toFixed(1)+'%');root.style.setProperty('--vy',(e.clientY/innerHeight*100).toFixed(1)+'%');
+  const h=e.target.closest('.pill,.rev,.rail button,.cq-b button,.tabs a,.ltabs a,.reset,.self button,.door .go,.sim-play,.avb-pre button,.chips-nav a,.hs-list a');if(!h||reduce.matches)return;
+  const r=h.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,sp=document.createElement('span');sp.className='rip';
+  Object.assign(sp.style,{width:d+'px',height:d+'px',left:(e.clientX-r.left-d/2)+'px',top:(e.clientY-r.top-d/2)+'px'});h.appendChild(sp);setTimeout(()=>sp.remove(),700)});
+qInd();
 
 reduce.addEventListener('change',()=>{root.classList.remove('travelling');tick()});
 paint();route();
