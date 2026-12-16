@@ -734,7 +734,8 @@ header.top{view-transition-name:topbar}
 @keyframes rip{to{transform:scale(1);opacity:0}}
 /* flips with spring overshoot, lift and a light sweep */
 .rc-in,.fc-in{transition:transform .9s var(--spring)}
-.rc-in[aria-pressed=true],.fc.flipped .fc-in{filter:drop-shadow(0 22px 26px color-mix(in srgb,var(--c) 35%,transparent))}
+/* shadow goes on the faces: a filter on the 3D container would flatten it and break the flip */
+.rc-in[aria-pressed=true] .rb,.fc.flipped .back{box-shadow:0 22px 30px -14px color-mix(in srgb,var(--c) 45%,transparent)}
 .rb,.back{position:relative;overflow:hidden}
 .rb::after,.back::after{content:"";position:absolute;inset:-40%;background:linear-gradient(110deg,transparent 40%,#ffffff40 50%,transparent 60%);transform:translateX(-80%);pointer-events:none}
 .rc-in[aria-pressed=true] .rb::after,.fc.flipped .back::after{animation:sheen 1.2s .35s var(--ease)}
