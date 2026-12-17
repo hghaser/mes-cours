@@ -192,6 +192,18 @@ header.top a.brand:hover .logo{transform:rotate(45deg) scale(1.12)}
 html:has(#home:not([hidden])){background:#0c0e14}
 /* home with a 3D object: the row subtitle would run under the object, which already says what the subject is */
 [data-layout=pc].g3ok:not([data-models=off]):not([data-home=appli]) .h-list .hs{visibility:hidden}
+/* the live button: green pulse = you are on the latest version; amber = a new one is arriving */
+.live-b{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px 0 10px;border-radius:99px;border:1px solid var(--fz-edge);background:rgb(34 197 94/.12);color:inherit;
+ font:800 12px/1 ui-monospace,"Cascadia Mono",Consolas,monospace;letter-spacing:.06em;cursor:pointer;flex:none;transition:transform .45s var(--fz-jelly),background-color .3s}
+.live-b:active{transform:scale(.9)}
+.live-b .lv-l{opacity:.7}
+.lv-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;flex:none;animation:lv-pulse 2.2s infinite}
+@keyframes lv-pulse{0%{box-shadow:0 0 0 0 rgb(34 197 94/.6)}70%{box-shadow:0 0 0 9px rgb(34 197 94/0)}100%{box-shadow:0 0 0 0 rgb(34 197 94/0)}}
+.live-b.busy .lv-dot{background:transparent;border:2px solid #22c55e;border-top-color:transparent;animation:lv-spin .6s linear infinite;width:10px;height:10px}
+@keyframes lv-spin{to{transform:rotate(360deg)}}
+.live-b.new{background:rgb(255 176 32/.2)}.live-b.new .lv-dot{background:#ffb020;animation:lv-pulse-o 1s infinite}
+@keyframes lv-pulse-o{0%{box-shadow:0 0 0 0 rgb(255 176 32/.7)}70%{box-shadow:0 0 0 9px rgb(255 176 32/0)}100%{box-shadow:0 0 0 0 rgb(255 176 32/0)}}
+[data-layout=mobile] .live-b{height:36px;padding:0 10px}[data-layout=mobile] header.top .live-b .lv-l{display:none}
 
 /* guide layout */
 .g-hero{position:relative;overflow:hidden;min-height:78svh;display:grid;align-content:end;gap:18px;padding:var(--pad);isolation:isolate;

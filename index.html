@@ -2,7 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="71108863ea">
+<meta name="build" content="5daaeeb843">
+<meta name="release" content="1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mes cours · دروسي</title>
 <meta name="description" content="Révision SVT (Unité 1) et Éducation islamique, à partir du cahier de classe : résumés, chiffres clés, mitose animée et cartes pour se tester.">
@@ -1313,6 +1314,120 @@ header.top a.brand:hover .logo{transform:rotate(45deg) scale(1.12)}
 html:has(#home:not([hidden])){background:#0c0e14}
 /* home with a 3D object: the row subtitle would run under the object, which already says what the subject is */
 [data-layout=pc].g3ok:not([data-models=off]):not([data-home=appli]) .h-list .hs{visibility:hidden}
+/* the live button: green pulse = you are on the latest version; amber = a new one is arriving */
+.live-b{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px 0 10px;border-radius:99px;border:1px solid var(--fz-edge);background:rgb(34 197 94/.12);color:inherit;
+ font:800 12px/1 ui-monospace,"Cascadia Mono",Consolas,monospace;letter-spacing:.06em;cursor:pointer;flex:none;transition:transform .45s var(--fz-jelly),background-color .3s}
+.live-b:active{transform:scale(.9)}
+.live-b .lv-l{opacity:.7}
+.lv-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;flex:none;animation:lv-pulse 2.2s infinite}
+@keyframes lv-pulse{0%{box-shadow:0 0 0 0 rgb(34 197 94/.6)}70%{box-shadow:0 0 0 9px rgb(34 197 94/0)}100%{box-shadow:0 0 0 0 rgb(34 197 94/0)}}
+.live-b.busy .lv-dot{background:transparent;border:2px solid #22c55e;border-top-color:transparent;animation:lv-spin .6s linear infinite;width:10px;height:10px}
+@keyframes lv-spin{to{transform:rotate(360deg)}}
+.live-b.new{background:rgb(255 176 32/.2)}.live-b.new .lv-dot{background:#ffb020;animation:lv-pulse-o 1s infinite}
+@keyframes lv-pulse-o{0%{box-shadow:0 0 0 0 rgb(255 176 32/.7)}70%{box-shadow:0 0 0 9px rgb(255 176 32/0)}100%{box-shadow:0 0 0 0 rgb(255 176 32/0)}}
+[data-layout=mobile] .live-b{height:36px;padding:0 10px}[data-layout=mobile] header.top .live-b .lv-l{display:none}
+</style>
+<style>/* =====================================================================================================
+   Phone version of Mes cours (frikz-ui): an app, not a shrunk website.
+   Bottom tab bar · slim header with the page title · home with the living object as hero and subject cards
+   · "Moi" sheet · subject pages with the model above the title. Everything here is [data-layout=mobile] only.
+   Inlined by site.py after frikz-ui.css.
+   ===================================================================================================== */
+.tabbar,.top-title,dialog.me:not([open]){display:none}
+
+/* ---------- header: logo · page title · live version · gear (subjects move to the tab bar) ---------- */
+[data-layout=mobile] header.top .tabs,[data-layout=mobile] header.top .count{display:none}
+[data-layout=mobile] header.top{grid-template-columns:auto minmax(0,1fr) auto;gap:8px}
+[data-layout=mobile] .top-title{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 16px/1.1 "Schibsted Grotesk","IBM Plex Sans Arabic",sans-serif;letter-spacing:-.01em;
+ color:inherit;animation:tt-in .5s var(--fz-spring)}
+[data-layout=mobile] .top-title[lang=ar]{letter-spacing:0;font-weight:700}
+@keyframes tt-in{from{opacity:0;transform:translateY(6px)}}
+[data-layout=mobile] header.top a.brand{font-size:0;padding:0;width:44px;height:44px;display:grid;place-items:center;flex:none}
+[data-layout=mobile] header.top a.brand .logo{width:28px;height:28px;margin:0}
+
+/* ---------- bottom tab bar: floating liquid glass, the pill slides between tabs ---------- */
+[data-layout=mobile] .tabbar{position:fixed;z-index:40;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));height:64px;display:grid;grid-template-columns:repeat(5,1fr);
+ align-items:center;padding:6px;border-radius:999px;background:var(--fz-sheen),color-mix(in srgb,var(--bg) 90%,transparent);border:1px solid var(--fz-edge);box-shadow:var(--fz-lift),0 18px 40px -16px rgb(0 0 0/.45)}
+body:has(#home:not([hidden])) .tabbar{background:linear-gradient(180deg,rgb(255 255 255/.12),rgb(255 255 255/0) 60%),#12141d;border-color:rgb(255 255 255/.14);color:#f4f4f6}
+.tabbar a,.tabbar button{position:relative;z-index:1;display:grid;justify-items:center;align-content:center;gap:3px;height:52px;border-radius:999px;border:0;background:none;padding:0;
+ color:inherit;opacity:.72;text-decoration:none;font:700 10.5px/1 "Schibsted Grotesk","IBM Plex Sans Arabic",sans-serif;transition:opacity .3s,color .4s,transform .45s var(--fz-jelly)}
+.tabbar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--fz-spring)}
+.tabbar a[aria-current]{opacity:1;color:#fff}.tabbar a[aria-current] svg{transform:translateY(-1px) scale(1.08)}
+.tabbar a:active,.tabbar button:active{transform:scale(.88)}
+.tabbar>.ind{background-color:var(--vc)!important;color:var(--vc)}
+.tabbar .fz-badge{position:absolute;top:3px;left:calc(50% + 4px);margin:0;box-shadow:0 0 0 2px var(--bg)}
+.tabbar [lang=ar]{font-size:11px}
+
+/* ---------- the computer's bottom bar is replaced by the tab bar; room for it at the bottom ---------- */
+[data-layout=mobile] .hud-b{display:none!important}
+[data-layout=mobile] body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+[data-layout=mobile] :is(.toast,.stk){bottom:calc(88px + env(safe-area-inset-bottom))}
+[data-layout=mobile] .dock{bottom:calc(86px + env(safe-area-inset-bottom))}
+
+/* ---------- home: the living object is the hero, subjects are cards ---------- */
+[data-layout=mobile] .home .phone,[data-layout=mobile] .home .h-hint{display:none}
+[data-layout=mobile] .home{display:block;min-height:0!important;padding-bottom:28px!important;transition:background .9s var(--io);
+ background:radial-gradient(140% 52% at 50% 14%,color-mix(in srgb,var(--hbg,#1b1f3a) 80%,#0c0e14),#0c0e14 70%)!important}
+[data-layout=mobile] .home .h-arts{position:absolute!important;top:calc(var(--hdr-pull) + 34px)!important;left:50%!important;inset-inline-end:auto!important;translate:-50% 0!important;width:min(86vw,400px)!important}
+[data-layout=mobile] .home .h-top{position:relative;z-index:1}
+[data-layout=mobile] .home .h-wm{top:calc(var(--hdr-pull) + min(86vw,400px) - 4vw);translate:0 0;font-size:24vw;opacity:.09}
+[data-layout=mobile] .h-hero{display:grid;gap:8px;margin-top:calc(min(86vw,400px) + 22px);position:relative;z-index:1}
+[data-layout=mobile] .h-hero h1{margin:0;font:900 clamp(40px,12vw,54px)/.92 "Schibsted Grotesk",sans-serif;letter-spacing:-.05em;color:#fff}
+[data-layout=mobile] .h-hero p{margin:0;color:#c9cede;font-size:15px}
+[data-layout=mobile] .h-hero .h-streak{justify-self:start;padding:6px 12px;border-radius:99px;background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.14)}
+.h-hero{display:none}
+/* subject cards */
+[data-layout=mobile] .h-list{display:flex;flex-wrap:wrap;gap:12px 8px;width:100%;margin-top:22px;border:0}
+[data-layout=mobile] .h-list li{flex:1 1 100%;border:0;margin:0}
+[data-layout=mobile] .h-list li::before{display:none}
+[data-layout=mobile] .h-list a{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:16px 18px 18px;border-radius:26px;overflow:hidden;isolation:isolate;
+ background:linear-gradient(180deg,rgb(255 255 255/.16),rgb(255 255 255/0) 45%),linear-gradient(135deg,var(--hc),color-mix(in srgb,var(--hc) 62%,#000));
+ box-shadow:inset 0 1px 0 rgb(255 255 255/.3),0 18px 36px -20px var(--hc),0 0 0 1px rgb(255 255 255/.08);transition:transform .5s var(--fz-jelly)}
+[data-layout=mobile] .h-list a:active{transform:scale(.96)}
+[data-layout=mobile] .h-list a .hn{order:0;flex:1;opacity:.75}
+[data-layout=mobile] .h-list a .hg{order:1;font-size:22px;opacity:.85;transform:none!important}
+[data-layout=mobile] .h-list a b{order:2;flex:1 1 100%;font-size:clamp(30px,9vw,40px)!important;transform:none!important;line-height:1.05}
+[data-layout=mobile] .h-list a sup{order:3;margin:0;opacity:.85}
+[data-layout=mobile] .h-list a .fz-rank{order:4;margin:0;font-size:10px}
+[data-layout=mobile] .h-list a .hs{display:none}
+[data-layout=mobile] .h-list a::after{content:"";position:absolute;inset:auto -20% -60% auto;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--ha),transparent);opacity:.28;z-index:-1}
+/* "bientôt" subjects: small chips */
+[data-layout=mobile] .h-list li.soon{flex:0 0 auto;opacity:.55}
+[data-layout=mobile] .h-list .soon>span{display:inline-flex;align-items:baseline;gap:6px;padding:8px 13px;border-radius:99px;background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.12)}
+[data-layout=mobile] .h-list .soon b{font-size:15px!important}
+[data-layout=mobile] .h-list .soon .hn{display:none}
+[data-layout=mobile] .h-list .soon sup{font-size:10px;margin:0}
+[data-layout=mobile] .h-foot{margin-top:22px}
+
+/* ---------- subject pages: model above the title, lesson chips as a floating glass row ---------- */
+[data-layout=mobile].g3ok:not([data-models=off]) .shead .art{width:min(84vw,380px)!important;top:calc(var(--hdr-pull) + 30px)!important;inset-inline-end:8vw!important;translate:0 0!important}
+[data-layout=mobile] .shead{padding-bottom:28px!important}
+[data-layout=mobile] .chips-nav{top:calc(var(--top) + 4px);margin:6px 8px 0;border-radius:999px;padding:5px;border:1px solid var(--fz-edge);box-shadow:var(--fz-lift)}
+[data-layout=mobile] .chips-nav a{border:0!important;min-height:40px;padding:8px 13px;border-radius:999px}
+
+/* ---------- "Moi" sheet ---------- */
+dialog.me{position:fixed;inset:auto 0 0 0;width:100%;max-width:560px;margin:0 auto;max-height:90dvh;padding:0;border:0;border-radius:28px 28px 0 0;overflow:auto;overscroll-behavior:contain;
+ background:var(--fz-sheen),var(--bg);color:var(--ink);box-shadow:0 -30px 80px -30px rgb(0 0 0/.6);font:15px/1.5 "Schibsted Grotesk","IBM Plex Sans Arabic",sans-serif}
+dialog.me::backdrop{background:rgb(8 10 16/.45)}
+dialog.me[open]{animation:cfg-up .55s var(--ease)}dialog.me.closing{animation:cfg-down .28s var(--io) forwards}
+.me-in{display:grid;gap:18px;padding:26px 18px calc(24px + env(safe-area-inset-bottom))}
+.me-in::before{content:"";position:absolute;top:9px;left:50%;translate:-50% 0;width:42px;height:5px;border-radius:9px;background:var(--line)}
+.me-h{display:flex;align-items:center;gap:12px}.me-h img{width:46px;height:46px;border-radius:14px}
+.me-h div{flex:1}.me-h p{margin:0;color:var(--mut)}.me-h h2{margin:2px 0 0;font-size:26px;line-height:1.05;letter-spacing:-.03em}
+.me-stk{display:grid;gap:8px;justify-items:center;padding:16px;border-radius:22px;background:#12141d;color:#fff;text-align:center}
+.me-stk .flm{width:34px;height:42px}.me-stk b{font:900 34px/1 "Schibsted Grotesk",sans-serif}.me-stk small{opacity:.8}
+.me-subj{display:grid;gap:10px}
+.me-row{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;padding:14px 16px;border-radius:20px;text-decoration:none;color:#fff;
+ background:linear-gradient(180deg,rgb(255 255 255/.14),rgb(255 255 255/0) 50%),linear-gradient(135deg,var(--hc),color-mix(in srgb,var(--hc) 62%,#000));box-shadow:0 14px 28px -18px var(--hc)}
+.me-row b{font-size:19px}.me-row small{grid-column:1/-1;opacity:.85}.me-row .fz-meter{grid-column:1/-1}
+.me-leg{padding:14px 16px;border-radius:20px;background:var(--card);border:1px solid var(--line)}.me-leg h4{margin:0 0 8px}
+.me-b{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.me-b button{min-height:50px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800}
+.me-b .me-surp{border:0;color:#fff;background:linear-gradient(115deg,#ff4f81,#7b5cff 38%,#21c7b4 70%,#ffb627) 0 0/260% 100%;animation:surp-bg 9s linear infinite alternate}
+.me-v{display:flex;justify-content:center;align-items:center;gap:10px;margin:0;color:var(--mut)}
+.me-stk .wk b{font:700 12px/1 ui-monospace,Consolas,monospace}.me-stk .wk i{background:rgb(255 255 255/.1)}.me-stk .wk i.on b{color:#3a1500}
+body:has(#home:not([hidden])) .tabbar>.ind{background-color:#f4f4f6!important;color:#f4f4f6}
+body:has(#home:not([hidden])) .tabbar a[aria-current]{color:#0c0e14}
 </style>
 <main>
 <div class="view home" id="home" data-g3="bowl"><canvas class="h-dots" aria-hidden="true"></canvas><div class="h-arts" data-g3-slot aria-hidden="true"><svg class="hart" data-s="svt" viewBox="-100 -100 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2">
@@ -1337,6 +1452,7 @@ html:has(#home:not([hidden])){background:#0c0e14}
 <p class="h-cap mono" aria-hidden="true"></p>
 <p class="h-top mono"><span>Mes cours · دروسي</span><span>1BAC · 2026</span><span class="h-streak" hidden></span><span>03 / 08 matières prêtes</span></p>
 <p class="h-wm" aria-hidden="true">Mes cours</p>
+<div class="h-hero"><h1>Mes cours</h1><p>Tes cours de 1BAC, vivants : SVT, Éducation islamique, Physique-Chimie.</p><span class="h-streak" hidden></span></div>
 <ol class="h-list"><li><a href="#svt" data-s="svt" data-g3="dna"><span class="hn mono">01</span><b>SVT</b><sup class="mono">4 leçons</sup><span class="hs">Unité 1 : Nature de l'information génétique et mécanisme de son expression – le génie génétique</span><span class="hg" aria-hidden="true">→</span></a></li><li><a href="#ii" data-s="ii" data-g3="tile" dir=rtl lang=ar><span class="hn mono">02</span><b>التربية الإسلامية</b><sup class="mono">٥ دروس</sup><span class="hs">دروس المراجعة: سورة يوسف · الإيمان والغيب · صلح الحديبية وفتح مكة · الزواج · الأمانة والمسؤولية</span><span class="hg" aria-hidden="true">→</span></a></li><li><a href="#pc" data-s="pc" data-g3="atom"><span class="hn mono">03</span><b>Physique-Chimie</b><sup class="mono">2 leçons</sup><span class="hs">Énergie et travail · Quantité de matière et avancement</span><span class="hg" aria-hidden="true">→</span></a></li><li class="soon"><span data-g3="knot"><span class="hn mono">04</span><b>Maths</b><sup class="mono">bientôt</sup></span></li><li class="soon"><span data-g3="book"><span class="hn mono">05</span><b>Français</b><sup class="mono">bientôt</sup></span></li><li class="soon"><span data-g3="bowl" dir=rtl lang=ar><span class="hn mono">06</span><b>العربية</b><sup class="mono">bientôt</sup></span></li><li class="soon"><span data-g3="earth" dir=rtl lang=ar><span class="hn mono">07</span><b>التاريخ والجغرافيا</b><sup class="mono">bientôt</sup></span></li><li class="soon"><span data-g3="head" dir=rtl lang=ar><span class="hn mono">08</span><b>الفلسفة</b><sup class="mono">bientôt</sup></span></li></ol>
 <p class="h-foot mono"><span>Fait à partir de ton cahier</span><button class="h-surp mono" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle class="p" cx="8.5" cy="8.5" r="1.3"/><circle class="p" cx="15.5" cy="8.5" r="1.3"/><circle class="p" cx="12" cy="12" r="1.3"/><circle class="p" cx="8.5" cy="15.5" r="1.3"/><circle class="p" cx="15.5" cy="15.5" r="1.3"/></svg>Surprends-moi</button><span class="h-hint">Survole une matière · touche pour l'ouvrir</span></p></div>
 <div class="view subj" id="svt" lang="fr" dir="ltr" hidden data-tabs="&lt;a href=&quot;#svt-1&quot; data-t=&quot;svt-1&quot;&gt;&lt;b&gt;01&lt;/b&gt;NOYAU&lt;/a&gt;&lt;a href=&quot;#svt-2&quot; data-t=&quot;svt-2&quot;&gt;&lt;b&gt;02&lt;/b&gt;MITOSE&lt;/a&gt;&lt;a href=&quot;#svt-3&quot; data-t=&quot;svt-3&quot;&gt;&lt;b&gt;03&lt;/b&gt;GRIFFITH&lt;/a&gt;&lt;a href=&quot;#svt-4&quot; data-t=&quot;svt-4&quot;&gt;&lt;b&gt;04&lt;/b&gt;ADN&lt;/a&gt;&lt;a href=&quot;#svt-fix&quot; data-t=&quot;svt-fix&quot;&gt;&lt;b&gt;!&lt;/b&gt;CORRECTIONS&lt;/a&gt;">
@@ -1831,7 +1947,6 @@ void main(){vec2 q=gl_PointCoord*2.-1.;float c=cos(vR),s=sin(vR);q=mat2(c,-s,s,c
   function size(){if(!host)return;const r=host.getBoundingClientRect();DPR=Math.min(devicePixelRatio||1,mob()?1.5:2);W=Math.max(1,r.width);H=Math.max(1,r.height);
     cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);gl.viewport(0,0,cv.width,cv.height);slot()}
   function slot(){if(!host)return;let sl=host.querySelector('[data-g3-slot]')||host,k=parseFloat(getComputedStyle(host).getPropertyValue('--g3s'))||1;
-    if(host.id==='home'&&root.dataset.home==='studio'&&mob()){const ph=host.querySelector('.phone');if(ph){sl=ph;k*=2.3}}
     const a=host.getBoundingClientRect(),b=sl.getBoundingClientRect();
     cx=(b.left+b.width/2-a.left)/a.width*2-1;cy=1-(b.top+b.height/2-a.top)/a.height*2;rad=Math.min(b.width,b.height)/a.height*k;
     const gs=rad*a.height*1.7;glow.style.cssText=`left:${(cx+1)/2*a.width}px;top:${(1-cy)/2*a.height}px;width:${gs}px;height:${gs}px`;glowCol()}
@@ -2377,7 +2492,8 @@ document.querySelectorAll('.avb').forEach(box=>{
 /* ---------- motion layer: sliding pills under the active tab of every tab group ---------- */
 const IND=[['.cfg .seg','button[aria-pressed=true]'],['.tabs','a[aria-current]'],['.ltabs','a.on'],['.chips-nav','a.on'],['.rail','button[aria-pressed=true]'],['.avb-pre','[aria-pressed=true]'],['.ap-seg','.on']];
 function putInd(ind,s){Object.assign(ind.style,{opacity:1,transform:`translate(${s.x}px,${s.y}px)`,width:s.w+'px',height:s.h+'px'})}
-function syncInd(gr,sel){if(!gr.offsetParent&&gr!==document.body)return;let ind=gr.querySelector(':scope>.ind');const keep=gr.closest('.avb')||gr;
+function syncInd(gr,sel){if(!gr.getClientRects().length&&gr!==document.body)return;   /* offsetParent is null for fixed bars (the phone tab bar), so test for layout boxes instead */
+let ind=gr.querySelector(':scope>.ind');const keep=gr.closest('.avb')||gr;
   if(!ind){ind=document.createElement('span');ind.className='ind';gr.prepend(ind);gr.classList.add('has-ind');
     if(keep._ip){ind.style.transition='none';putInd(ind,keep._ip);void ind.offsetWidth;ind.style.transition=''}}
   const a=gr.querySelector(':scope>'+sel);if(!a||!a.offsetWidth){ind.style.opacity=0;return}
@@ -2420,7 +2536,7 @@ function streakLen(){const set=new Set(streakData().days),d=new Date();if(!set.h
 const FLAME='<svg class="flm" viewBox="0 0 24 30" aria-hidden="true"><path class="o" d="M12 1c1 5 6 7.5 6 14.5A6 6 0 0 1 12 29a7.5 7.5 0 0 1-7.5-8c0-4 2.5-6 3.6-9 .9 2.4 2 3.4 3.4 3.9C11.8 11 10.6 6.5 12 1z"/><path class="i" d="M12 13c.6 2.6 3.2 4 3.2 7.5a3.3 3.3 0 0 1-6.5.7c-.2-2 .9-3.1 1.6-4.6.6.9 1 1.2 1.6 1.4.2-1.6-.6-3.3.1-5z"/></svg>';
 function markToday(){const s=streakData(),k=dayKey();if(s.days.includes(k))return;s.days=[...s.days,k].slice(-90);try{localStorage.setItem(SKEY,JSON.stringify(s))}catch(e){}paintStreak();showStreak()}
 function paintStreak(){const n=streakLen();document.querySelectorAll('.h-streak').forEach(e=>{e.hidden=!n;e.innerHTML=FLAME+`<b>${n}</b> ${n>1?'jours':'jour'} de suite`})}
-function weekRow(ar){const t=T_(ar?document.querySelector('[lang=ar]'):null),set=new Set(streakData().days),d=new Date(),dow=(d.getDay()+6)%7,mon=new Date(d);mon.setDate(d.getDate()-dow);
+function weekRow(ar){const t=TXT[ar?'ar':'fr'],set=new Set(streakData().days),d=new Date(),dow=(d.getDay()+6)%7,mon=new Date(d);mon.setDate(d.getDate()-dow);
   return '<span class="wk">'+t.days.map((l,i)=>{const x=new Date(mon);x.setDate(mon.getDate()+i);const on=set.has(dayKey(x));return `<i class="${on?'on':''}${i===dow?' today':''}">${on?FLAME:''}<b>${l}</b></i>`}).join('')+'</span>'}
 let stkEl=null,stkT=0;
 function showStreak(){const ar=cur&&cur.lang==='ar',t=T_(cur),n=streakLen();if(!stkEl){stkEl=document.createElement('div');stkEl.className='stk';stkEl.setAttribute('role','status');document.body.append(stkEl)}
@@ -2525,18 +2641,32 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.addEventListe
  document.querySelectorAll('.sh .si,.op-meta>span:first-child,.hs-top>span:first-child').forEach(e=>{if(!e.children.length)io2.observe(e)})}
 
 /* ---------- live updates: when a new version is published, open pages refresh themselves and keep your place ---------- */
-const BUILD=(document.querySelector('meta[name=build]')||{}).content||'';
-(function(){if(!BUILD||location.protocol==='file:')return;const KEY='mc-restore';
+const BUILD=(document.querySelector('meta[name=build]')||{}).content||'',RELEASE=(document.querySelector('meta[name=release]')||{}).content||'1';
+/* the little "live" button in the header: the version you are on; tap it to look for an update right now */
+const liveB=document.createElement('button');liveB.type='button';liveB.className='live-b';
+liveB.dataset.tip=`Version v${RELEASE} en ligne · touche pour chercher une mise à jour`;liveB.setAttribute('aria-label',`Version v${RELEASE} : chercher une mise à jour`);
+liveB.innerHTML=`<i class="lv-dot"></i><span class="lv-l">LIVE</span><b>v${RELEASE}</b>`;
+{const tr=document.querySelector('header.top .tright');if(tr)tr.insertBefore(liveB,tr.querySelector('.surp-b')||tr.querySelector('.cfg-b'))}
+const LIVE=(function(){if(!BUILD||location.protocol==='file:')return{check:async m=>{if(m)toast('Version locale · pas de mise à jour en ligne');return null}};
+  const KEY='mc-restore';
   try{const r=JSON.parse(sessionStorage.getItem(KEY)||'null');if(r&&r.build===BUILD){sessionStorage.removeItem(KEY);
-    setTimeout(()=>{if((location.hash.slice(1)||'')===r.hash)scrollTo(0,r.y);toast('Site mis à jour ✓')},600)}}catch(e){}
+    setTimeout(()=>{if((location.hash.slice(1)||'')===r.hash)scrollTo(0,r.y);toast(`Site mis à jour · v${RELEASE} ✓`)},600)}}catch(e){}
   if(/[?&]v=/.test(location.search)){const u=new URL(location.href);u.searchParams.delete('v');history.replaceState(null,'',u.pathname+u.search+u.hash)}
   let busy=false;
-  async function check(){if(busy||document.hidden)return;busy=true;try{const v=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null);if(v&&v.build&&v.build!==BUILD)apply(v.build)}catch(e){}busy=false}
-  function apply(nb){const a=document.activeElement;if(document.querySelector('dialog[open]')||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))){setTimeout(()=>apply(nb),5000);return}
-    const tk='mc-try-'+nb,n=+(sessionStorage.getItem(tk)||0);if(n>=2)return;sessionStorage.setItem(tk,n+1);
+  async function check(manual){if(busy||(!manual&&document.hidden))return null;busy=true;let v=null;
+    try{v=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null)}catch(e){}busy=false;
+    if(v&&v.build&&v.build!==BUILD){document.querySelectorAll('.live-b').forEach(b=>{b.classList.add('new');b.querySelector('b').textContent='v'+(v.v||'?')});apply(v.build,v.v,manual)}
+    else if(manual)toast(v?`Tu as la dernière version · v${RELEASE} ✓`:'Pas de connexion pour vérifier');
+    return v}
+  function apply(nb,nv,manual){const a=document.activeElement;
+    if(!manual&&(document.querySelector('dialog[open]')||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))){setTimeout(()=>apply(nb,nv),5000);return}
+    const tk='mc-try-'+nb,n=+(sessionStorage.getItem(tk)||0);if(n>=2&&!manual)return;sessionStorage.setItem(tk,n+1);
     try{sessionStorage.setItem(KEY,JSON.stringify({build:nb,hash:location.hash.slice(1),y:Math.round(scrollY)}))}catch(e){}
-    toast('Nouvelle version du site · mise à jour…');setTimeout(()=>location.replace(location.pathname+'?v='+nb+location.hash),1500)}
-  setInterval(check,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});addEventListener('online',check);setTimeout(check,8000)})();
+    toast(`Nouvelle version · mise à jour vers v${nv||'?'}…`);setTimeout(()=>location.replace(location.pathname+'?v='+nb+location.hash),manual?700:1500)}
+  setInterval(()=>check(false),60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(false)});addEventListener('online',()=>check(false));setTimeout(()=>check(false),8000);
+  return{check}})();
+document.addEventListener('click',e=>{const b=e.target.closest('.live-b');if(!b||b.classList.contains('busy'))return;b.classList.add('busy');
+  Promise.resolve(LIVE.check(true)).finally(()=>setTimeout(()=>b.classList.remove('busy'),500))});
 
 /* =====================================================================================================
    frikz-ui · behaviour (inlined by site.py after fx.js; shares root, reduce, state, paint, cur, toast)
@@ -2572,7 +2702,7 @@ const FZ_KEY='mes-cours-rang2';let fzPrev={};try{fzPrev=JSON.parse(localStorage.
 function fzUpdate(){
   document.querySelectorAll('.subj').forEach(v=>{const k=fzKnow(v),ar=v.lang==='ar',r=fzRank(k.p);
     /* count of cards marked "à revoir" on the subject tab, like unread mentions */
-    document.querySelectorAll(`.tabs a[href="#${v.id}"]`).forEach(a=>{let b=a.querySelector('.fz-badge');if(k.no){if(!b){b=document.createElement('span');b.className='fz-badge';a.append(b)}
+    document.querySelectorAll(`.tabs a[href="#${v.id}"],.tabbar a[href="#${v.id}"]`).forEach(a=>{let b=a.querySelector('.fz-badge');if(k.no){if(!b){b=document.createElement('span');b.className='fz-badge';a.append(b)}
       if(b.textContent!==String(k.no)){b.textContent=k.no;b.style.animation='none';void b.offsetWidth;b.style.animation=''}b.title=`${k.no} à revoir`}else if(b)b.remove()});
     /* rank + glossy meter in the progress card */
     const card=v.querySelector('.dock .card:last-child');if(card){let m=card.querySelector('.fz-mast');if(!m){m=document.createElement('div');m.className='fz-mast';card.querySelector('.bar').after(m)}
@@ -2590,6 +2720,49 @@ function fzReveal(r,v,k){if(reduce.matches)return;const ar=v.lang==='ar',name=(v
   (document.querySelector('dialog[open]')||document.body).append(fzRevEl);setTimeout(()=>{if(fzRevEl){fzRevEl.remove();fzRevEl=null}},3500)}
 {const _paint=paint;paint=function(){_paint();fzUpdate()}}
 fzUpdate();
+
+/* ================= phone version: bottom tab bar, page title in the header, "Moi" sheet (inlined after frikz.js) =================
+   Built for every screen but only shown when the layout is "mobile" (CSS). Shares cur, doRoute, IND, qInd, reduce,
+   fzKnow/fzRank/fzRankEl (frikz.js), streakLen/weekRow/FLAME (fx.js), openCfg/surprise (cfg.js), RELEASE (fx.js). */
+{
+const IC={home:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>',
+  svt:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="5.6"/><circle cx="15" cy="12" r="5.6"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/></svg>',
+  ii:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.5 3.3 4.1-.5-.5 4.1 3.3 2.5-3.3 2.5.5 4.1-4.1-.5L12 21.4l-2.5-3.3-4.1.5.5-4.1L2.6 12l3.3-2.5-.5-4.1 4.1.5z"/></svg>',
+  pc:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.7"/><ellipse cx="12" cy="12" rx="9.6" ry="3.7"/><ellipse cx="12" cy="12" rx="9.6" ry="3.7" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.6" ry="3.7" transform="rotate(120 12 12)"/></svg>',
+  me:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
+const TITLE={home:'Mes cours',svt:'SVT',ii:'التربية الإسلامية',pc:'Physique-Chimie'};
+const tb=document.createElement('nav');tb.className='tabbar';tb.setAttribute('aria-label','Matières');
+tb.innerHTML=[['home','Accueil'],['svt','SVT'],['ii','إسلامية'],['pc','PC']].map(([id,l])=>`<a href="#${id}" data-v="${id}">${IC[id]}<span${/[؀-ۿ]/.test(l)?' lang="ar"':''}>${l}</span></a>`).join('')
+  +`<button type="button" class="tb-me" aria-haspopup="dialog">${IC.me}<span>Moi</span></button>`;
+document.body.append(tb);
+IND.push(['.tabbar','a[aria-current]']);
+const tt=document.createElement('span');tt.className='top-title';document.querySelector('header.top a.brand').after(tt);
+function syncPhone(){const id=cur?cur.id:'home';tb.querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===id));
+  if(tt.textContent!==TITLE[id]){tt.textContent=TITLE[id]||'';tt.lang=id==='ii'?'ar':'fr';tt.style.animation='none';void tt.offsetWidth;tt.style.animation=''}
+  if(typeof fzUpdate==='function')fzUpdate();qInd()}
+{const _dr=doRoute;doRoute=function(){_dr();syncPhone()}}
+/* the tab of the page you are on takes you back to its top */
+tb.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&cur&&a.dataset.v===cur.id){e.preventDefault();scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'})}});
+
+/* ---------- "Moi": streak, rank and progress per subject, colour code, settings, version ---------- */
+const me=document.createElement('dialog');me.className='me';me.lang='fr';me.dir='ltr';me.setAttribute('aria-label','Ma progression');document.body.append(me);
+function meHTML(){
+  const subs=[...document.querySelectorAll('.subj')].map(v=>{const k=fzKnow(v),r=fzRank(k.p),ar=v.lang==='ar',a=document.querySelector(`.h-list a[data-s="${v.id}"]`);
+    const hc=(a&&getComputedStyle(a).getPropertyValue('--hc').trim())||getComputedStyle(v).getPropertyValue('--c').trim();
+    return `<a class="me-row" href="#${v.id}" style="--hc:${hc}"><b${ar?' lang="ar"':''}>${TITLE[v.id]}</b>${fzRankEl(r,ar)}<div class="fz-meter" style="--v:${k.p.toFixed(3)};--rc:var(--fz-rk${r})"><i></i></div><small>${k.ok} / ${k.n} sues · ${k.no} à revoir</small></a>`}).join('');
+  const n=streakLen(),src=(cur&&cur.querySelector('.dock .card'))||document.querySelector('.subj .dock .card'),sv=src&&src.closest('.view');
+  return `<div class="me-in"><header class="me-h"><img src="icons/icon-192.png" alt="" width="46" height="46"><div><p class="mono">Mes cours · 1BAC</p><h2>Ma progression</h2></div><button class="fz-x" type="button" aria-label="Fermer">✕</button></header>
+  <section class="me-stk">${FLAME}<b>${n}</b><small>${n>1?'jours':'jour'} de suite</small>${weekRow(false)}</section>
+  <section class="me-subj">${subs}</section>
+  ${src?`<section class="me-leg" lang="${sv.lang}" dir="${sv.dir||'ltr'}">${src.innerHTML}</section>`:''}
+  <div class="me-b"><button type="button" class="me-cfg">Réglages</button><button type="button" class="me-surp">Surprends-moi</button></div>
+  <p class="me-v mono">Version en ligne : v${RELEASE} <button type="button" class="live-b"><i class="lv-dot"></i><b>Vérifier</b></button></p></div>`}
+function openMe(){me.innerHTML=meHTML();me.classList.remove('closing');me.showModal()}
+function closeMe(then){if(!me.open){then&&then();return}if(reduce.matches){me.close();then&&then();return}me.classList.add('closing');setTimeout(()=>{me.close();me.classList.remove('closing');then&&then()},260)}
+tb.querySelector('.tb-me').addEventListener('click',openMe);
+me.addEventListener('click',e=>{if(e.target===me||e.target.closest('.fz-x'))closeMe();else if(e.target.closest('.me-cfg'))closeMe(openCfg);else if(e.target.closest('.me-surp'))closeMe(surprise);else if(e.target.closest('.me-row'))closeMe()});
+me.addEventListener('cancel',e=>{e.preventDefault();closeMe()});
+}
 
 reduce.addEventListener('change',()=>{root.classList.remove('travelling');tick()});
 paint();route();
