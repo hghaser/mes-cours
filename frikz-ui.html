@@ -204,6 +204,15 @@ html:has(#home:not([hidden])){background:#0c0e14}
 .live-b.new{background:rgb(255 176 32/.2)}.live-b.new .lv-dot{background:#ffb020;animation:lv-pulse-o 1s infinite}
 @keyframes lv-pulse-o{0%{box-shadow:0 0 0 0 rgb(255 176 32/.7)}70%{box-shadow:0 0 0 9px rgb(255 176 32/0)}100%{box-shadow:0 0 0 0 rgb(255 176 32/0)}}
 [data-layout=mobile] .live-b{height:36px;padding:0 10px}[data-layout=mobile] header.top .live-b .lv-l{display:none}
+/* school-year switcher on home */
+.h-years{grid-row:2;align-self:end;justify-self:start;display:inline-flex;gap:2px;padding:4px;margin:0 0 14px;border-radius:99px;background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.14);position:relative;z-index:2}
+.h-years button{position:relative;z-index:1;border:0;background:none;color:#f4f4f6;opacity:.75;font:800 13px/1 "Schibsted Grotesk",sans-serif;padding:10px 16px;border-radius:99px;min-height:40px;transition:opacity .3s,color .4s}
+.h-years button[aria-pressed=true]{opacity:1;color:#0c0e14}
+.h-years>.ind{background-color:#f4f4f6!important;color:#f4f4f6}
+.h-year-empty{grid-row:3;align-self:end;max-width:min(640px,60vw);padding:28px;border-radius:26px;background:var(--fz-sheen),rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.14)}
+.h-year-empty h2{margin:8px 0;font-size:clamp(26px,3vw,44px);line-height:1.05;letter-spacing:-.03em}.h-year-empty p{margin:0;opacity:.8}.h-year-empty .mono{opacity:.6}
+.yr-in{animation:yr-in .6s var(--fz-spring)}@keyframes yr-in{from{opacity:0;transform:translateY(14px)}}
+[data-layout=mobile] .h-years{margin:18px 0 0;position:relative;z-index:1}[data-layout=mobile] .h-year-empty{max-width:none;margin-top:18px}
 
 /* guide layout */
 .g-hero{position:relative;overflow:hidden;min-height:78svh;display:grid;align-content:end;gap:18px;padding:var(--pad);isolation:isolate;
