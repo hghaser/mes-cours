@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="390dfa90fb">
+<meta name="build" content="71108863ea">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mes cours · دروسي</title>
 <meta name="description" content="Révision SVT (Unité 1) et Éducation islamique, à partir du cahier de classe : résumés, chiffres clés, mitose animée et cartes pour se tester.">
@@ -957,10 +957,10 @@ body{font-size:calc(17px*var(--fs))}
 /* how big the shape is on each kind of screen */
 .shead{--g3s:.8}.lh{--g3s:.95}[data-layout=mobile] .shead{--g3s:.92}
 /* home "Studio": the shape sits between the subject list and the phone */
-:root:not([data-home=galerie]):not([data-home=appli]) .home .h-arts{width:min(58vh,31vw);inset-inline-end:calc(clamp(30px,10vw,210px) + min(80vh,720px)*.49 + 1.5vw);top:50%}
+:root:not([data-home=galerie]):not([data-home=appli]) .home .h-arts{width:min(54vh,28vw);inset-inline-end:calc(clamp(30px,10vw,210px) + min(80vh,720px)*.49 + 3.5vw);top:50%}
 .h-foot{flex-wrap:wrap;align-items:center;max-width:none;gap:10px 18px}.h-foot>*{flex:none}
-:root:not([data-home=galerie]):not([data-home=appli]) .h-cap{inset-inline-end:calc(clamp(30px,10vw,210px) + min(80vh,720px)*.49 + 1.5vw);width:min(58vh,31vw);max-width:none;
- top:calc(50% + min(29vh,15.5vw) + 6px);text-align:center;justify-items:center}
+:root:not([data-home=galerie]):not([data-home=appli]) .h-cap{inset-inline-end:calc(clamp(30px,10vw,210px) + min(80vh,720px)*.49 + 3.5vw);width:min(54vh,28vw);max-width:none;
+ top:calc(50% + min(27vh,14vw) + 6px);text-align:center;justify-items:center}
 /* home caption: a museum label for the shape on show */
 .h-cap{position:absolute;z-index:1;inset-inline-end:var(--pad);top:52px;margin:0;max-width:min(42ch,34vw);display:grid;gap:3px;text-align:end;opacity:0;transform:translateY(8px);
  transition:opacity .6s,transform .8s var(--ease);text-transform:none;letter-spacing:.03em;line-height:1.45;color:#fff}
@@ -1311,6 +1311,8 @@ header.top a.brand:hover .logo{transform:rotate(45deg) scale(1.12)}
 :root{--hdr-pull:calc(var(--top) + 8px)}[data-layout=mobile]{--hdr-pull:calc(var(--top) + 6px)}
 .home,.shead{margin-top:calc(-1 * var(--hdr-pull));padding-top:calc(var(--hdr-pull) + 16px)!important;min-height:100svh!important}
 html:has(#home:not([hidden])){background:#0c0e14}
+/* home with a 3D object: the row subtitle would run under the object, which already says what the subject is */
+[data-layout=pc].g3ok:not([data-models=off]):not([data-home=appli]) .h-list .hs{visibility:hidden}
 </style>
 <main>
 <div class="view home" id="home" data-g3="bowl"><canvas class="h-dots" aria-hidden="true"></canvas><div class="h-arts" data-g3-slot aria-hidden="true"><svg class="hart" data-s="svt" viewBox="-100 -100 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2">
@@ -2225,8 +2227,15 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur&&cur.
       qi++;shown++;if(shown%3===0){p.querySelector('.nmsg')&&0;notif.querySelector('.nmsg').textContent=p.dataset.msg;notif.classList.add('on');later(()=>notif.classList.remove('on'),2600)}
       cycle(p)},4900)}
   home.addEventListener('pointermove',e=>{if(!phone)return;const r=home.getBoundingClientRect();phone.style.setProperty('--ry',(-18+((e.clientX-r.left)/r.width-.5)*18).toFixed(1)+'deg');phone.style.setProperty('--rx',(7-((e.clientY-r.top)/r.height-.5)*12).toFixed(1)+'deg')});
-  links.forEach(a=>{const go=()=>{hov=true;set(a.dataset.s)};a.addEventListener('pointerenter',go);a.addEventListener('focus',go)});
-  home.querySelectorAll('.soon>[data-g3]').forEach(sp=>sp.addEventListener('pointerenter',()=>{hov=true;set(null,false,sp.dataset.g3)}));
+  /* the rows reach under the 3D object: pointing at the object (to play with it) must not preview a subject,
+     and a preview starts only when the pointer rests on a row for a moment (no flicker when crossing rows) */
+  const arts=home.querySelector('.h-arts');
+  const overModel=e=>{if(!G3||!G3.live||root.dataset.home==='appli'||root.dataset.layout==='mobile')return false;const r=arts.getBoundingClientRect();
+    return Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2))<Math.min(r.width,r.height)*.56};
+  const intent=(el,go)=>{let t=0;el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(overModel(e)){clearTimeout(t);t=0;return}if(!t)t=setTimeout(()=>{t=0;go()},140)});
+    el.addEventListener('pointerleave',()=>{clearTimeout(t);t=0});el.addEventListener('click',e=>{if(overModel(e)){e.preventDefault();e.stopPropagation()}},true)};
+  links.forEach(a=>{const go=()=>{if(hov&&act===a.dataset.s)return;hov=true;set(a.dataset.s)};intent(a,go);a.addEventListener('focus',go)});
+  home.querySelectorAll('.soon>[data-g3]').forEach(sp=>intent(sp,()=>{hov=true;set(null,false,sp.dataset.g3)}));
   /* shapes for the other rows: subjects once the page is idle, "bientôt" ones only when a mouse reaches the list (saves phone data) */
   if(G3){const pre=()=>links.forEach(a=>G3.preload(a.dataset.g3));'requestIdleCallback' in window?requestIdleCallback(pre,{timeout:4000}):setTimeout(pre,2500);
     home.querySelector('.h-list').addEventListener('pointerenter',()=>home.querySelectorAll('.soon>[data-g3]').forEach(sp=>G3.preload(sp.dataset.g3)),{once:true})}

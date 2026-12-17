@@ -190,6 +190,8 @@ header.top a.brand:hover .logo{transform:rotate(45deg) scale(1.12)}
 :root{--hdr-pull:calc(var(--top) + 8px)}[data-layout=mobile]{--hdr-pull:calc(var(--top) + 6px)}
 .home,.shead{margin-top:calc(-1 * var(--hdr-pull));padding-top:calc(var(--hdr-pull) + 16px)!important;min-height:100svh!important}
 html:has(#home:not([hidden])){background:#0c0e14}
+/* home with a 3D object: the row subtitle would run under the object, which already says what the subject is */
+[data-layout=pc].g3ok:not([data-models=off]):not([data-home=appli]) .h-list .hs{visibility:hidden}
 
 /* guide layout */
 .g-hero{position:relative;overflow:hidden;min-height:78svh;display:grid;align-content:end;gap:18px;padding:var(--pad);isolation:isolate;
