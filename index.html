@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="d6177f2386">
+<meta name="build" content="390dfa90fb">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mes cours · دروسي</title>
 <meta name="description" content="Révision SVT (Unité 1) et Éducation islamique, à partir du cahier de classe : résumés, chiffres clés, mitose animée et cartes pour se tester.">
@@ -1157,9 +1157,10 @@ dialog.deck.closing{animation:dk-shut .42s var(--io) forwards}
  --fz-blur:blur(20px) saturate(1.9) brightness(1.04);
  --fz-sheen:linear-gradient(180deg,rgb(255 255 255/.75) 0%,rgb(255 255 255/.18) 34%,rgb(255 255 255/0) 58%,rgb(255 255 255/.12) 100%);
  --fz-lift:0 1px 0 rgb(255 255 255/.85) inset,0 -1px 0 rgb(0 0 0/.05) inset,0 0 0 1px rgb(16 20 28/.07),0 14px 34px -16px color-mix(in srgb,var(--vc,#2b2f8f) 42%,transparent),0 3px 8px -3px rgb(0 0 0/.14);
- /* mastery ranks (Fisch rarities): Commun → Exotique */
- --fz-r0:#9aa3ad;--fz-r1c:#3fd17a;--fz-r2c:#3aa0ff;--fz-r3c:#a35bff;--fz-r4c:#ffb020;--fz-r5c:#ff4f8b;
- --fz-rx:linear-gradient(90deg,#ff4f8b,#ffb020,#3fd17a,#3aa0ff,#a35bff,#ff4f8b);
+ /* mastery ranks = Fisch's rarity colours (Fischipedia): Common → Secret */
+ --fz-rk0:#8ebbbf;--fz-rk1:#a1ffa9;--fz-rk2:#c087c6;--fz-rk3:#776cb5;--fz-rk4:#f0b56d;--fz-rk5:#ff3e78;--fz-rk6:#80ffff;--fz-rk7:#ffffff;
+ --fz-rx:linear-gradient(90deg,#ff8080,#ffdf80,#bfff80,#80ff9f,#80ffff,#809fff,#bf80ff,#ff80df,#ff8080);
+ --fz-rs:linear-gradient(90deg,#828282,#fff,#828282);
  --fz-good:#22b36a;--fz-bad:#e2502e;--fz-gold:#ffd166}
 :root[data-theme=dark]{--fz-glass:rgb(22 25 34/.52);--fz-glass-2:rgb(28 32 44/.7);--fz-glass-ink:#eef1f8;--fz-edge:rgb(255 255 255/.2);--fz-edge-lo:rgb(0 0 0/.35);
  --fz-sheen:linear-gradient(180deg,rgb(255 255 255/.22) 0%,rgb(255 255 255/.05) 34%,rgb(255 255 255/0) 60%);
@@ -1239,17 +1240,23 @@ header.top a.brand:hover{transform:scale(1.04)}header.top a.brand:active{transfo
 .fz-react.me{background:color-mix(in srgb,#5865f2 30%,transparent);border-color:#8d97ff}
 
 /* ---------------- 6. Fisch touches ---------------- */
-/* mastery rank badge: rarity colour, shine sweeping across, rainbow for Exotique */
-.fz-rank{--rc:var(--fz-r0);position:relative;display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 8px;border-radius:var(--fz-cap);overflow:hidden;
- color:#fff;background:linear-gradient(180deg,rgb(255 255 255/.32),rgb(255 255 255/0) 60%),var(--rc);box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 6px 16px -8px var(--rc);
- font:900 12px/1.2 "Schibsted Grotesk","IBM Plex Sans Arabic",sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:italic;text-shadow:0 1px 0 rgb(0 0 0/.35)}
+/* mastery rank badge: the rarity colour on a dark pill (as Fisch shows rarities), a shine sweeping across,
+   rainbow text for Exotique, a silver shimmer for Secret */
+.fz-rank{--rc:var(--fz-rk0);position:relative;display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 8px;border-radius:var(--fz-cap);overflow:hidden;
+ color:var(--rc);background:linear-gradient(180deg,rgb(255 255 255/.12),rgb(255 255 255/0) 60%),rgb(12 14 22/.78);border:1px solid color-mix(in srgb,var(--rc) 55%,transparent);
+ box-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 6px 16px -8px var(--rc);text-shadow:0 0 10px color-mix(in srgb,var(--rc) 55%,transparent),0 1px 0 rgb(0 0 0/.6);
+ font:900 12px/1.2 "Schibsted Grotesk","IBM Plex Sans Arabic",sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:italic}
 [lang=ar] .fz-rank,.fz-rank[lang=ar]{letter-spacing:0;font-style:normal}
-.fz-rank::before{content:"";width:9px;height:9px;rotate:45deg;border-radius:2px;background:#fff;box-shadow:0 0 8px #fff}
-.fz-rank::after{content:"";position:absolute;inset:-50%;background:linear-gradient(110deg,transparent 44%,rgb(255 255 255/.7) 50%,transparent 56%);transform:translateX(-60%);animation:fz-shine 3.6s 1s var(--fz-smooth) infinite}
+.fz-rank::before{content:"";width:8px;height:8px;rotate:45deg;border-radius:2px;background:var(--rc);box-shadow:0 0 8px var(--rc);flex:none}
+.fz-rank::after{content:"";position:absolute;inset:-50%;background:linear-gradient(110deg,transparent 44%,rgb(255 255 255/.35) 50%,transparent 56%);transform:translateX(-60%);animation:fz-shine 3.6s 1s var(--fz-smooth) infinite}
 @keyframes fz-shine{0%,55%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
-.fz-rank[data-r="1"]{--rc:var(--fz-r1c)}.fz-rank[data-r="2"]{--rc:var(--fz-r2c)}.fz-rank[data-r="3"]{--rc:var(--fz-r3c)}.fz-rank[data-r="4"]{--rc:var(--fz-r4c)}.fz-rank[data-r="5"]{--rc:var(--fz-r5c)}
-.fz-rank[data-r="6"]{background:linear-gradient(180deg,rgb(255 255 255/.32),rgb(255 255 255/0) 60%),var(--fz-rx);background-size:100%,300% 100%;animation:fz-rainbow 4s linear infinite;--rc:#ff4f8b}
-@keyframes fz-rainbow{to{background-position:0 0,300% 0}}
+.fz-rank[data-r="1"]{--rc:var(--fz-rk1)}.fz-rank[data-r="2"]{--rc:var(--fz-rk2)}.fz-rank[data-r="3"]{--rc:var(--fz-rk3)}.fz-rank[data-r="4"]{--rc:var(--fz-rk4)}.fz-rank[data-r="5"]{--rc:var(--fz-rk5)}
+.fz-rank:is([data-r="6"],[data-r="7"]) .t{color:transparent;-webkit-background-clip:text;background-clip:text;background-image:var(--fz-rx);background-size:300% 100%;animation:fz-rainbow 4s linear infinite;text-shadow:none}
+.fz-rank:is([data-r="6"],[data-r="7"]){text-shadow:none}
+.fz-rank[data-r="6"]{--rc:var(--fz-rk6)}.fz-rank[data-r="7"]{--rc:var(--fz-rk7)}
+.fz-rank[data-r="7"] .t{background-image:var(--fz-rs);background-size:200% 100%}
+.fz-rank[data-r="6"]::before{background:var(--fz-rx)}.fz-rank[data-r="7"]::before{background:var(--fz-rs)}
+@keyframes fz-rainbow{to{background-position:300% 0}}
 /* outlined bold-italic numbers for rewards and jumps (the "1x → 2x") */
 .fz-num{font:900 italic clamp(40px,7vw,80px)/1 "Schibsted Grotesk",sans-serif;letter-spacing:-.02em;color:#fff;
  -webkit-text-stroke:2px rgb(0 0 0/.35);paint-order:stroke fill;text-shadow:0 4px 0 rgb(0 0 0/.18),0 0 24px rgb(255 255 255/.25)}
@@ -2526,9 +2533,10 @@ const BUILD=(document.querySelector('meta[name=build]')||{}).content||'';
    frikz-ui · behaviour (inlined by site.py after fx.js; shares root, reduce, state, paint, cur, toast)
    pointer light on glass · pop-up tooltips · review badges on subject tabs · mastery ranks + rank-up reveal
    ===================================================================================================== */
-const FZ_RANKS={fr:['Commun','Peu commun','Rare','Épique','Légendaire','Mythique','Exotique'],ar:['عادي','غير شائع','نادر','ملحمي','أسطوري','خرافي','استثنائي']};
-const fzRank=p=>p>=1?6:p>=.95?5:p>=.8?4:p>=.6?3:p>=.4?2:p>=.2?1:0;
-const fzRankEl=(r,ar)=>`<span class="fz-rank" data-r="${r}"${ar?' lang="ar"':''}>${FZ_RANKS[ar?'ar':'fr'][r]}</span>`;
+/* Fisch's rarity ladder and colours (Fischipedia, Rarity page) as your mastery rank: share of cards you know */
+const FZ_RANKS={fr:['Commun','Peu commun','Inhabituel','Rare','Légendaire','Mythique','Exotique','Secret'],ar:['عادي','غير شائع','غير مألوف','نادر','أسطوري','خرافي','استثنائي','سرّي']};
+const fzRank=p=>p>=1?7:p>=.95?6:p>=.8?5:p>=.6?4:p>=.45?3:p>=.3?2:p>=.15?1:0;
+const fzRankEl=(r,ar)=>`<span class="fz-rank" data-r="${r}"${ar?' lang="ar"':''}><span class="t">${FZ_RANKS[ar?'ar':'fr'][r]}</span></span>`;
 /* how much of a subject (or of one quiz) you know */
 function fzKnow(scope){const qs=[...scope.querySelectorAll('.quiz li')];const ok=qs.filter(q=>state[q.dataset.q]==='ok').length,no=qs.filter(q=>state[q.dataset.q]==='no').length;return{n:qs.length,ok,no,p:qs.length?ok/qs.length:0}}
 
@@ -2551,7 +2559,7 @@ document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.clos
 document.addEventListener('focusout',fzHideTip);addEventListener('scroll',fzHideTip,{passive:true});
 
 /* ---------- badges, ranks and the rank-up reveal, refreshed whenever the self-test state is painted ---------- */
-const FZ_KEY='mes-cours-rang';let fzPrev={};try{fzPrev=JSON.parse(localStorage.getItem(FZ_KEY))||{}}catch(e){}
+const FZ_KEY='mes-cours-rang2';let fzPrev={};try{fzPrev=JSON.parse(localStorage.getItem(FZ_KEY))||{}}catch(e){}
 function fzUpdate(){
   document.querySelectorAll('.subj').forEach(v=>{const k=fzKnow(v),ar=v.lang==='ar',r=fzRank(k.p);
     /* count of cards marked "à revoir" on the subject tab, like unread mentions */
@@ -2559,16 +2567,16 @@ function fzUpdate(){
       if(b.textContent!==String(k.no)){b.textContent=k.no;b.style.animation='none';void b.offsetWidth;b.style.animation=''}b.title=`${k.no} à revoir`}else if(b)b.remove()});
     /* rank + glossy meter in the progress card */
     const card=v.querySelector('.dock .card:last-child');if(card){let m=card.querySelector('.fz-mast');if(!m){m=document.createElement('div');m.className='fz-mast';card.querySelector('.bar').after(m)}
-      m.innerHTML=`${fzRankEl(r,ar)}<div class="fz-meter" style="--v:${k.p.toFixed(3)};--rc:var(--fz-r${r?r+'c':'0'})"><i></i></div>`}
+      m.innerHTML=`${fzRankEl(r,ar)}<div class="fz-meter" style="--v:${k.p.toFixed(3)};--rc:var(--fz-rk${r})"><i></i></div>`}
     /* home rows wear the rank once you have started */
-    const row=document.querySelector(`.h-list a[data-s="${v.id}"]`);if(row){let hr=row.querySelector('.fz-rank');if(k.ok){if(!hr){row.querySelector('sup').insertAdjacentHTML('afterend',fzRankEl(r,ar));}else{hr.dataset.r=r;hr.textContent=FZ_RANKS[ar?'ar':'fr'][r]}}else if(hr)hr.remove()}
+    const row=document.querySelector(`.h-list a[data-s="${v.id}"]`);if(row){let hr=row.querySelector('.fz-rank');if(k.ok){if(!hr){row.querySelector('sup').insertAdjacentHTML('afterend',fzRankEl(r,ar));}else if(hr.dataset.r!=String(r)){hr.outerHTML=fzRankEl(r,ar)}}else if(hr)hr.remove()}
     /* Fisch-style reveal when the rank goes up */
     if(fzPrev[v.id]!==undefined&&r>fzPrev[v.id])fzReveal(r,v,k);fzPrev[v.id]=r});
   try{localStorage.setItem(FZ_KEY,JSON.stringify(fzPrev))}catch(e){}}
 let fzRevEl=null;
 function fzReveal(r,v,k){if(reduce.matches)return;const ar=v.lang==='ar',name=(v.querySelector('.shead h1')||{}).textContent||v.id;
   if(fzRevEl)fzRevEl.remove();fzRevEl=document.createElement('div');fzRevEl.className='fz-reveal';fzRevEl.setAttribute('role','status');fzRevEl.lang=ar?'ar':'fr';fzRevEl.dir=ar?'rtl':'ltr';
-  fzRevEl.style.setProperty('--rc',`var(--fz-r${r?r+'c':'0'})`);if(r===6)fzRevEl.style.setProperty('--rc','#ff4f8b');
+  fzRevEl.style.setProperty('--rc',`var(--fz-rk${r})`);
   fzRevEl.innerHTML=`<small>${ar?'رتبة جديدة':'Nouveau rang'}</small>${fzRankEl(r,ar)}<p>${name.trim()} · ${ar?String(k.ok).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]):k.ok} / ${ar?String(k.n).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]):k.n}</p>`;
   (document.querySelector('dialog[open]')||document.body).append(fzRevEl);setTimeout(()=>{if(fzRevEl){fzRevEl.remove();fzRevEl=null}},3500)}
 {const _paint=paint;paint=function(){_paint();fzUpdate()}}
