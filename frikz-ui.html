@@ -99,7 +99,7 @@ header.top a.brand:hover{transform:scale(1.04)}header.top a.brand:active{transfo
 
 /* ---------------- 5. Discord touches ---------------- */
 /* count badge (cards to review) on the subject tabs */
-.fz-badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-inline-start:6px;border-radius:9px;background:#f23f43;color:#fff;font:800 11px/1 "Schibsted Grotesk",sans-serif;
+.fz-badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-inline-start:6px;border-radius:9px;background:#f23f43;color:#fff;font:800 11px/1 "Schibsted Grotesk","Schibsted Fallback",sans-serif;
  box-shadow:0 0 0 2.5px var(--bg);animation:fz-pop .5s var(--fz-spring) both;vertical-align:1px}
 @keyframes fz-pop{from{transform:scale(0)}}
 /* home subject rows: a pill grows on the left of the row under your cursor (server-list style) */
@@ -110,7 +110,7 @@ header.top a.brand:hover{transform:scale(1.04)}header.top a.brand:active{transfo
 .h-list li:has(a.on)::before,.h-list li:hover::before{opacity:1;height:38px}
 .h-list li.soon:hover::before{height:18px;opacity:.5}
 /* tooltips that pop out (data-tip on any element) */
-.fz-tip{position:fixed;z-index:120;pointer-events:none;padding:7px 11px;border-radius:9px;background:#111214;color:#f2f3f5;font:700 13px/1.2 "Schibsted Grotesk",sans-serif;white-space:nowrap;
+.fz-tip{position:fixed;z-index:120;pointer-events:none;padding:7px 11px;border-radius:9px;background:#111214;color:#f2f3f5;font:700 13px/1.2 "Schibsted Grotesk","Schibsted Fallback",sans-serif;white-space:nowrap;
  box-shadow:0 8px 24px -8px rgb(0 0 0/.6);opacity:0;transform:translate(-50%,6px) scale(.92);transition:opacity .16s,transform .3s var(--fz-spring)}
 .fz-tip.on{opacity:1;transform:translate(-50%,0) scale(1)}
 .fz-tip::after{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;background:inherit;translate:-50% 0;rotate:45deg;border-radius:2px}
@@ -124,7 +124,7 @@ header.top a.brand:hover{transform:scale(1.04)}header.top a.brand:active{transfo
 .fz-rank{--rc:var(--fz-rk0);position:relative;display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 8px;border-radius:var(--fz-cap);overflow:hidden;
  color:var(--rc);background:linear-gradient(180deg,rgb(255 255 255/.12),rgb(255 255 255/0) 60%),rgb(12 14 22/.78);border:1px solid color-mix(in srgb,var(--rc) 55%,transparent);
  box-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 6px 16px -8px var(--rc);text-shadow:0 0 10px color-mix(in srgb,var(--rc) 55%,transparent),0 1px 0 rgb(0 0 0/.6);
- font:900 12px/1.2 "Schibsted Grotesk","IBM Plex Sans Arabic",sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:italic}
+ font:900 12px/1.2 "Schibsted Grotesk","Schibsted Fallback","IBM Plex Sans Arabic",sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:italic}
 [lang=ar] .fz-rank,.fz-rank[lang=ar]{letter-spacing:0;font-style:normal}
 .fz-rank::before{content:"";width:8px;height:8px;rotate:45deg;border-radius:2px;background:var(--rc);box-shadow:0 0 8px var(--rc);flex:none}
 .fz-rank::after{content:"";position:absolute;inset:-50%;background:linear-gradient(110deg,transparent 44%,rgb(255 255 255/.35) 50%,transparent 56%);transform:translateX(-60%);animation:fz-shine 3.6s 1s var(--fz-smooth) infinite}
@@ -137,7 +137,7 @@ header.top a.brand:hover{transform:scale(1.04)}header.top a.brand:active{transfo
 .fz-rank[data-r="6"]::before{background:var(--fz-rx)}.fz-rank[data-r="7"]::before{background:var(--fz-rs)}
 @keyframes fz-rainbow{to{background-position:300% 0}}
 /* outlined bold-italic numbers for rewards and jumps (the "1x → 2x") */
-.fz-num{font:900 italic clamp(40px,7vw,80px)/1 "Schibsted Grotesk",sans-serif;letter-spacing:-.02em;color:#fff;
+.fz-num{font:900 italic clamp(40px,7vw,80px)/1 "Schibsted Grotesk","Schibsted Fallback",sans-serif;letter-spacing:-.02em;color:#fff;
  -webkit-text-stroke:2px rgb(0 0 0/.35);paint-order:stroke fill;text-shadow:0 4px 0 rgb(0 0 0/.18),0 0 24px rgb(255 255 255/.25)}
 .fz-jump{display:flex;align-items:center;gap:14px}.fz-jump .from{opacity:.55;font-size:.62em}.fz-jump .arw{font-size:.5em;opacity:.7}.fz-jump .to{color:#7dffb4}
 /* rank reveal: a Fisch-style "you got…" moment when your rank goes up */
@@ -206,7 +206,7 @@ html:has(#home:not([hidden])){background:#0c0e14}
 [data-layout=mobile] .live-b{height:36px;padding:0 10px}[data-layout=mobile] header.top .live-b .lv-l{display:none}
 /* school-year switcher on home */
 .h-years{grid-row:2;align-self:end;justify-self:start;display:inline-flex;gap:2px;padding:4px;margin:0 0 14px;border-radius:99px;background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.14);position:relative;z-index:2}
-.h-years button{position:relative;z-index:1;border:0;background:none;color:#f4f4f6;opacity:.75;font:800 13px/1 "Schibsted Grotesk",sans-serif;padding:10px 16px;border-radius:99px;min-height:40px;transition:opacity .3s,color .4s}
+.h-years button{position:relative;z-index:1;border:0;background:none;color:#f4f4f6;opacity:.75;font:800 13px/1 "Schibsted Grotesk","Schibsted Fallback",sans-serif;padding:10px 16px;border-radius:99px;min-height:40px;transition:opacity .3s,color .4s}
 .h-years button[aria-pressed=true]{opacity:1;color:#0c0e14}
 .h-years>.ind{background-color:#f4f4f6!important;color:#f4f4f6}
 .h-year-empty{grid-row:3;align-self:end;max-width:min(640px,60vw);padding:28px;border-radius:26px;background:var(--fz-sheen),rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.14)}
