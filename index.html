@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="ef9448872d">
-<meta name="release" content="3">
+<meta name="build" content="217e0923b7">
+<meta name="release" content="4">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mes cours · دروسي</title>
 <meta name="description" content="Mes cours de 1BAC Sciences Maths : SVT, Éducation islamique et Physique-Chimie, à partir du cahier de classe. Résumés vivants en 3D, cartes pour se tester, documents à regarder ou télécharger.">
@@ -1242,6 +1242,23 @@ dialog.dv:not([open]){display:none}dialog.dv[open]{animation:dv-in .45s var(--ea
 .home.pw .h-wm{visibility:hidden}
 @keyframes in-row{from{opacity:.12;translate:0 22px;filter:blur(6px)}}
 .intro .home .h-list li{animation-name:in-row}
+/* Révision éclair */
+.h-flash{grid-row:2;align-self:end;justify-self:start;margin:0 0 14px 12px;border:1px solid rgb(255 255 255/.2);background:rgb(255 255 255/.08);color:#fff;border-radius:99px;padding:10px 16px;min-height:40px;font:700 13px/1 "Schibsted Grotesk","Schibsted Fallback",sans-serif;cursor:pointer}
+.h-years+.h-flash{position:relative;z-index:2}
+[data-layout=mobile] .h-flash{margin:12px 0 0}
+dialog.flash{border:0;padding:0;background:transparent;max-width:min(560px,92vw);width:100%}
+dialog.flash::backdrop{background:#0c0e14cc;backdrop-filter:blur(6px)}
+.fl-card{position:relative;background:#fff;color:#14161f;border-radius:26px;padding:26px 24px 22px;box-shadow:0 30px 80px -20px #000;animation:stepin .4s var(--ease)}
+.fl-top{display:flex;justify-content:space-between;color:#8a8fa3;margin:0 0 14px}
+.fl-q{font-size:19px;line-height:1.45}.fl-a{margin-top:14px;padding-top:14px;border-top:1px solid #e4e6ee;font-size:17px;line-height:1.5}
+.fl-b{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.fl-b button{flex:1;min-height:46px;border-radius:99px;border:1px solid #d8dbe6;background:#f4f5f9;font:700 15px "Schibsted Grotesk","Schibsted Fallback","IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.fl-b button:first-child{background:#14161f;color:#fff;border-color:#14161f}
+.fl-x{position:absolute;top:14px;inset-inline-end:14px}.fl-card .fl-top{padding-inline-end:40px}
+.fl-end h3{font-size:56px;margin:4px 0}
+.h-yrow{grid-row:2;align-self:end;justify-self:start;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;position:relative;z-index:2}
+.h-yrow .h-years,.h-yrow .h-flash{margin:0}
+[data-layout=mobile] .h-yrow{margin:18px 0 0}
 </style>
 <style>/* =====================================================================================================
    frikz-ui · the design system of Mes cours
@@ -2924,6 +2941,24 @@ dv.addEventListener('cancel',e=>{e.preventDefault();closeDoc()});
       if(busy)raf=requestAnimationFrame(step)};
     addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||R0.dataset.layout!=='pc')return;mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(step)},{passive:true});
     document.addEventListener('pointerleave',()=>{mx=my=-1e4;if(!raf)raf=requestAnimationFrame(step)})}}
+
+/* ---------- "Révision éclair": 10 random flip-card questions from every subject, one at a time (added 2026-12-21) ---------- */
+{const home=document.getElementById('home'),yr=home&&home.querySelector('.h-years');
+  const pool=[...document.querySelectorAll('.view.subj .fc')].map(c=>{const v=c.closest('.view'),f=c.querySelector('.front p'),b=c.querySelector('.back p');
+    return f&&b?{q:f.innerHTML,a:b.innerHTML,ar:v.lang==='ar',sid:v.id,sub:(document.querySelector(`.h-list a[data-s="${v.id}"] b`)||{}).textContent||v.id}:null}).filter(Boolean);
+  if(yr&&pool.length){const bt=document.createElement('button');bt.type='button';bt.className='h-flash';bt.innerHTML='<span aria-hidden="true">⚡</span> Révision éclair';yr.after(bt);
+    const row=document.createElement('div');row.className='h-yrow';yr.before(row);row.append(yr,bt);
+    const dl=document.createElement('dialog');dl.className='flash';document.body.append(dl);let set=[],i=0,ok=0;
+    const draw=()=>{if(i>=set.length){dl.innerHTML=`<div class="fl-card fl-end"><p class="mono">Terminé</p><h3>${ok} / ${set.length}</h3><p>${ok===set.length?'Parfait, tout est su.':ok>=set.length/2?'Bien. Relance pour revoir le reste.':'Continue : les cartes « à revoir » sont dans chaque cours.'}</p><div class="fl-b"><button data-a="again">Encore 10</button><button data-a="x">Fermer</button></div></div>`;return}
+      const c=set[i];dl.innerHTML=`<div class="fl-card" data-s="${c.sid}" ${c.ar?'dir="rtl" lang="ar"':''}><p class="mono fl-top"><span>${c.sub}</span><span>${i+1} / ${set.length}</span></p>
+        <div class="fl-q">${c.q}</div><div class="fl-a" hidden>${c.a}</div>
+        <div class="fl-b"><button data-a="show">${c.ar?'أظهر الجواب':'Voir la réponse'}</button></div><button class="fz-x fl-x" data-a="x" aria-label="Fermer">✕</button></div>`};
+    const start=()=>{set=[...pool].sort(()=>Math.random()-.5).slice(0,10);i=0;ok=0;draw()};
+    bt.addEventListener('click',()=>{start();dl.showModal()});
+    dl.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(e.target===dl){dl.close();return}if(!a)return;const k=a.dataset.a,c=set[i];
+      if(k==='x')dl.close();else if(k==='again')start();
+      else if(k==='show'){dl.querySelector('.fl-a').hidden=false;dl.querySelector('.fl-b').innerHTML=`<button data-a="ok">${c.ar?'عرفتها':'Je savais'}</button><button data-a="no">${c.ar?'سأراجعها':'À revoir'}</button>`}
+      else{if(k==='ok')ok++;i++;draw()}})}}
 
 /* =====================================================================================================
    frikz-ui · behaviour (inlined by site.py after fx.js; shares root, reduce, state, paint, cur, toast)
