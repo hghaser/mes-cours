@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="e7721ea91d">
-<meta name="release" content="5">
+<meta name="build" content="2f799c4261">
+<meta name="release" content="6">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mes cours · دروسي</title>
 <meta name="description" content="Mes cours de 1BAC Sciences Maths : SVT, Éducation islamique et Physique-Chimie, à partir du cahier de classe. Résumés vivants en 3D, cartes pour se tester, documents à regarder ou télécharger.">
@@ -1269,6 +1269,7 @@ dialog.flash::backdrop{background:#0c0e14cc;backdrop-filter:blur(6px)}
 .g3f-slot{position:absolute;inset:6%}
 .wv{display:inline-block;transform-origin:50% 85%;will-change:transform}
 .wv{text-shadow:0 0 calc(var(--k,0) * 38px) color-mix(in srgb,var(--c2,#fff) calc(var(--k,0) * 90%),transparent)}   /* the lifted letters catch the light */
+.h1p{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 </style>
 <style>/* =====================================================================================================
    frikz-ui · the design system of Mes cours
@@ -1698,7 +1699,7 @@ const root=document.documentElement;
 const reduceMQ=matchMedia('(prefers-reduced-motion: reduce)');
 const reduce={get matches(){return reduceMQ.matches||root.dataset.motion==='off'},addEventListener:(t,f)=>reduceMQ.addEventListener(t,f)};
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t, ease=t=>t<.5?2*t*t:1-2*(1-t)*(1-t);
-const MODELV={"bowl": "bae7808d", "dna": "00e06f9e", "earth": "1db97052", "head": "46a4c1c6", "mol": "607a2f1a", "nucleosome": "49767a78", "tile": "4ce5af18"};
+const MODELV={"bowl": "dac4e127", "dna": "00e06f9e", "earth": "1db97052", "head": "309173b4", "mol": "607a2f1a", "nucleosome": "49767a78", "tile": "dbd5572e"};
 /* ================= Réglages: everything the reader can change, saved on this device =================
    Inlined by site.py at the top of the main script. The <head> script already put the saved choices on <html>
    (data-pal, data-font, ...) before the first paint; this part builds the panel and applies changes live. */
@@ -2083,7 +2084,8 @@ void main(){vec2 q=gl_PointCoord*2.-1.;float c=cos(vR),s=sin(vR);q=mat2(c,-s,s,c
   const ZC=4.2,F=1/Math.tan(16*Math.PI/180);
   const cfg={style:0,touch:0,spin:1,density:'auto',dustAmp:1,atmos:true};
   const coarse=matchMedia('(pointer: coarse)'),mob=()=>root.dataset.layout==='mobile'||coarse.matches;
-  function pickN(){const m=mob();return({auto:m?26000:72000,legere:m?12000:22000,normale:m?22000:38000,dense:m?32000:62000,ultra:m?42000:96000})[cfg.density]||22000}
+  function pickN(){const m=mob();return({auto:m?26000:Math.round(Math.min(96000,Math.max(72000,innerWidth*innerHeight/18))),   /* big screens get more points, so the objects stay as dense */
+    legere:m?12000:22000,normale:m?22000:38000,dense:m?32000:62000,ultra:m?42000:96000})[cfg.density]||22000}
   function mkR(){R=new Float32Array(N*7);const r=rng(5);for(let i=0;i<N;i++){const o=i*7;R[o]=r();R[o+1]=r();R[o+2]=Math.pow(r(),1.35)*.95;R[o+3]=r();
       const v=nrm([r()*2-1,r()*2-1,r()*2-1]);R[o+4]=v[0];R[o+5]=v[1];R[o+6]=v[2]}
     gl.bindBuffer(gl.ARRAY_BUFFER,bR);gl.bufferData(gl.ARRAY_BUFFER,R,gl.STATIC_DRAW)}
@@ -3009,6 +3011,30 @@ dv.addEventListener('cancel',e=>{e.preventDefault();closeDoc()});
     collect();new MutationObserver(()=>{if(document.querySelectorAll(SEL).length&&!items.length)collect()}).observe(document.body,{childList:true,subtree:false});
     addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||R0.dataset.layout!=='pc')return;mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(step)},{passive:true});
     document.addEventListener('pointerleave',()=>{mx=my=-1e4;if(!raf)raf=requestAnimationFrame(step)})}}
+
+/* ---------- a subject page's giant title gathers out of particles when the page opens, then becomes the real text (refs 10, 13).
+   Computer only (titles are one line there); reduced motion keeps the plain title ---------- */
+{const R0=document.documentElement;
+  function gather(v){const h1=v.querySelector('.shead h1'),hd=v.querySelector('.shead');if(!h1||!hd||reduce.matches||R0.dataset.layout!=='pc')return;
+    const hb=hd.getBoundingClientRect(),r=h1.getBoundingClientRect();if(!r.width||!hb.width)return;
+    const cv=document.createElement('canvas');cv.className='h1p';cv.setAttribute('aria-hidden','true');hd.append(cv);
+    const W=hb.width,H=hb.height,dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const ctx=cv.getContext('2d');
+    const off=document.createElement('canvas');off.width=Math.ceil(W);off.height=Math.ceil(H);const o=off.getContext('2d',{willReadFrequently:true}),cs=getComputedStyle(h1),rtl=cs.direction==='rtl';
+    o.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;if('letterSpacing' in o)o.letterSpacing=cs.letterSpacing;o.textBaseline='middle';o.direction=rtl?'rtl':'ltr';o.textAlign=rtl?'right':'left';o.fillStyle='#fff';
+    o.fillText(h1.textContent.trim(),(rtl?r.right:r.left)-hb.left,r.top-hb.top+r.height/2);
+    const d=o.getImageData(0,0,off.width,off.height).data;let area=0;for(let i=3;i<d.length;i+=16)if(d[i]>128)area+=4;if(!area){cv.remove();return}
+    const step=Math.max(3,Math.round(Math.sqrt(area/3200))),sz=Math.max(1.6,step*.55),P=[];
+    for(let y=0;y<off.height;y+=step)for(let x=0;x<off.width;x+=step)if(d[(y*off.width+x)*4+3]>128){const a=Math.random()*6.283,rr=(.35+Math.random()*.8)*Math.max(W,H)*.5;
+      P.push({tx:x,ty:y,x:x+Math.cos(a)*rr,y:y+Math.sin(a)*rr*.6,vx:0,vy:0,dl:Math.random()*.35})}
+    h1.style.opacity='0';const t0=performance.now();let done=false;
+    const fr=now=>{const t=(now-t0)/1000;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.beginPath();let mv=0;
+      for(const p of P){if(t<p.dl){ctx.rect(p.x,p.y,sz,sz);continue}p.vx=(p.vx+(p.tx-p.x)*.06)*.8;p.vy=(p.vy+(p.ty-p.y)*.06)*.8;p.x+=p.vx;p.y+=p.vy;mv=Math.max(mv,Math.abs(p.vx)+Math.abs(p.vy));ctx.rect(p.x,p.y,sz,sz)}
+      ctx.fill();
+      if(!done&&t>.5&&mv<.6){done=true;h1.style.transition='opacity .45s ease';h1.style.opacity='';cv.style.transition='opacity .5s ease';cv.style.opacity='0';setTimeout(()=>{cv.remove();h1.style.transition=''},560)}
+      if(!done||t<3)if(cv.isConnected&&t<4)requestAnimationFrame(fr)};
+    requestAnimationFrame(fr);setTimeout(()=>{if(!done){h1.style.opacity='';cv.remove()}},4200)}
+  new MutationObserver(ms=>{for(const m of ms){const v=m.target;if(v.classList&&v.classList.contains('subj')&&!v.hidden)gather(v)}}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['hidden']});
+  const v0=document.querySelector('.view.subj:not([hidden])');if(v0)(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>gather(v0))}
 
 /* =====================================================================================================
    frikz-ui · behaviour (inlined by site.py after fx.js; shares root, reduce, state, paint, cur, toast)
